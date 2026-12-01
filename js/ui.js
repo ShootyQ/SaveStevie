@@ -16,6 +16,14 @@ function updateUI(){
   game.api.updateChapterBackground();
   const app=game.dom.$('app'),menu=!game.state.running&&game.dom.startOverlay.style.display!=='none',wasMenu=app.classList?.contains?.('menu-view');
   app.classList?.toggle('menu-view',menu);
+  const progressNote=game.dom.$('splashProgress');
+  if(progressNote){
+    const scraps=game.api.notebookSnapshot?.()?.scraps||0,best=game.state.best||1,parts=[];
+    if(best>1)parts.push('Best wave '+best);
+    if(scraps>0)parts.push(scraps+' saved scrap'+(scraps===1?'':'s'));
+    progressNote.hidden=!parts.length;
+    if(parts.length)text(progressNote,parts.join(' · '));
+  }
   if(typeof wasMenu==='boolean'&&wasMenu!==menu)game.api.resize();
   const overtime=game.dom.$('bossOvertime'),bossWave=game.state.wave%5===0;
   const active=game.state.running&&!game.state.betweenWaves&&!game.state.inUpgrade&&!game.api.waveFinaleActive();
