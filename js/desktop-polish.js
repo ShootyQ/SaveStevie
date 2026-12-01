@@ -14,7 +14,7 @@ DoodleDefender.systems.desktopPolish=function(game){
   game.dom.inkBar.classList?.add('ink-shortfall');setTimeout(()=>{hint.hidden=true;game.dom.inkBar.classList?.remove('ink-shortfall');},1000);syncDesktopCursor();
  }
  function blockWindowFocus(){
-  if(!desktop()||!game.state.running||blocked)return false;
+  if(!desktop()||blocked||!game.api.drawingAvailable?.())return false;
   previousPause=game.state.paused;game.api.cancelDrawingInput?.();game.api.cancelLessonGesture?.();blocked=true;game.state.paused=true;game.api.stopSoundEffects();game.dom.$('focusResumeOverlay').hidden=false;game.dom.$('desktopInkFeedback').hidden=true;syncDesktopCursor();return true;
  }
  function resumeWindowFocus(e){

@@ -1299,3 +1299,14 @@ Run `npm run desktop:windows` to create the Windows x64 ZIP in `_desktop/clients
 The native PC menu background fills the window, including fullscreen, while combat keeps its existing size limits. Display status reports the actual fullscreen state, physical monitor pixels and OS display scaling. Windows GPU selection is managed under Settings → System → Display → Graphics for `savestevie.exe`.
 
 Notebook reports and Scrap Tree upgrade notes hide browser scrollbar chrome and provide paper up/down tabs when content overflows. Mouse wheel, touch scrolling, keyboard focus and scroll keys remain available. The wave report scrolls as one region; Next page stays visible. Verify with `tests/browser-notebook-scroll.cjs` and `tests/browser-beta-control-cues.cjs`.
+
+### Studio ident, compact introductions, focus pause & UI drag guard · Alpha 0.1.166
+
+The startup-only studio ident uses `assets/branding/shootyq-labs-logo.png` on a light background. It fades in, briefly holds, and fades into the menu in about 2.2 seconds. Click/tap or press a key to skip. Reduced-motion users bypass it; missing or slow artwork never blocks the menu. It is silent and has no loading progress indicator. Underlying controls are inert during the ident and focus returns to Play afterward. No save data or preferences are changed. Test with `tests/browser-studio-intro.cjs`.
+
+The exact approved original PNG is preserved in `assets/branding`, with dimensions and checksum recorded alongside it.
+
+Single-monster introductions are capped at 760 CSS pixels; multi-monster notes at 1040, bounded to the viewport with their action on the same screen. The desktop focus-resume popup now applies only during active playable gameplay. Already-paused menus, monster introductions and between-wave/reward screens retain their own state when the window loses focus.
+
+Game UI disables text selection and native image dragging (including dynamically inserted artwork) while keeping inputs, textareas and save-backup fields selectable and editable. Verify with `tests/browser-ui-selection.cjs`.
+

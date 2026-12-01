@@ -4,9 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Save Stevie - Alpha</title>
+<link rel="preload" as="image" href="assets/branding/shootyq-labs-logo.png" fetchpriority="high">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<section id="studioIntro" hidden role="dialog" aria-modal="true" aria-label="ShootyQ Labs studio intro">
+  <img id="studioIntroLogo" alt="ShootyQ Labs">
+  <button id="skipStudioIntro" type="button">Click, tap or press a key to skip</button>
+</section>
 <div id="devRunBanner" class="dev-run-banner" hidden role="status">DEV RUN · Manual rewards · No scraps or records</div>
 <div id="app">
     <div class="hud">
@@ -79,7 +84,7 @@
         <button class="paper-slip" id="startBtn">Play <span aria-hidden="true">→</span></button>
         <button class="paper-slip" id="splashHubBtn">Notebook</button>
         <button class="paper-slip" id="splashOptionsBtn">Settings</button><button class="paper-slip desktop-quit-entry" id="splashQuitBtn" hidden>Quit to desktop</button>
-        <div class="splash-footer"><span id="appVersion" class="alpha-version">Alpha 0.1.165</span><small class="copyright-notice">© 2026 ShootyQ. All rights reserved.</small></div>
+        <div class="splash-footer"><span id="appVersion" class="alpha-version">Alpha 0.1.166</span><small class="copyright-notice">© 2026 ShootyQ. All rights reserved.</small></div>
       </div>
     </div>
 
@@ -457,6 +462,7 @@
     <p>Recent updates, newest first. Your run pauses while this screen is open.</p>
     <!-- CHANGELOG: prepend a new article for each future player-facing update. Keep older entries. -->
     <div id="changelogEntries" class="build-upgrades">
+      <article class="build-entry"><h3>Alpha 0.1.166 · Studio hello, compact intros &amp; cleaner desk feel</h3><p>A brief ShootyQ Labs logo intro now welcomes you before the menu (click, tap or press a key to skip; reduced-motion bypasses it). Monster introductions use a compact notebook panel on PC, and leaving the window only shows Saved your place during active gameplay. Game text no longer highlights when dragged, and artwork stays on the page instead of creating browser drag previews while text fields and backups stay selectable.</p></article>
       <article class="build-entry"><h3>Alpha 0.1.165 · Paper combat HUD, desk framing &amp; mid-run spreads</h3><p>The live ink, Stevie health, wave timer, Freehand, score and boss warning meters now match Stevie’s notebook with hand-shaded bars, sketched tracks and paper slips, and the PC playfield rests as a stacked notebook page on a classroom desk. Upgrade choices, Choose a Direction (now with 1–3 shortcuts), Doodle Scraps and the Build Inspector all use unified paper spreads, taped cards and consistent paper buttons while keeping touch play compact.</p></article>
       <article class="build-entry"><h3>Alpha 0.1.164 · Ready for the PC notebook</h3><p>The Windows desktop package now launches through savestevie.exe for consistent Steam setup. The PC menu fills the window edge to edge, and display settings distinguish physical screen resolution from Windows scaling. Notebook pages use paper arrow tabs instead of browser scrollbars, and wave reports scroll as one page with Next page kept visible.</p></article>
       <article class="build-entry"><h3>Alpha 0.1.163 · One pencil case, four tabs</h3><p>Your Tool &amp; Build is now one notebook panel with Tool, Upgrades, Synergies and Stats tabs on desktop and mobile. Your pencil, effect slots, ink bottle and key totals appear immediately. Long lists scroll inside the panel; the Close button and tabs stay visible. Removed the automatic page splitting that could leave the first page blank.</p></article>
@@ -902,5 +908,6 @@
 <script src="js/white-brothers-boss.js"></script>
 <script src="js/input.js"></script>
 <script src="game.js"></script>
+<script src="js/studio-intro.js"></script>
 </body>
 </html>
