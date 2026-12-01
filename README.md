@@ -1295,3 +1295,5 @@ Your Tool & Build is one sheet with Tool, Upgrades, Synergies and Stats tabs on 
 ### Windows PC package · Alpha 0.1.164
 
 Run `npm run desktop:windows` to create the Windows x64 ZIP in `_desktop/clients`. Extract the complete archive and launch `savestevie.exe`; keep its accompanying files together. For Steam, upload the contents of the extracted game folder with `savestevie.exe` at the depot root, set the launch executable to `savestevie.exe`, and choose Windows / 64-bit. Steam Cloud and directional audio are not included in this update.
+
+The native PC menu background fills the window, including fullscreen, while combat keeps its existing size limits. Display status reports the actual fullscreen state, physical monitor pixels and OS display scaling. Windows GPU selection is managed under Settings → System → Display → Graphics for `savestevie.exe`.

@@ -1929,3 +1929,8 @@ html.desktop-ui #app > .hud{width:100%;max-width:1286px;align-self:center}
 @media(max-width:600px){#buildOverlay .build-inspector{height:calc(100dvh - 20px);max-height:calc(100dvh - 20px);padding:15px 12px;}#buildOverlay .build-heading h2{font-size:28px;}#buildOverlay .section-kicker{font-size:11px;}#buildOverlay .build-inspector-help{font-size:12px;margin:7px 0 11px;}.build-inspector-tabs{gap:5px;}.build-inspector-tabs button{font-size:19px;padding:7px 2px;}.build-highlights,#buildOverlay .build-stats{grid-template-columns:repeat(2,minmax(0,1fr));}#buildOverlay .build-upgrades{grid-template-columns:1fr;}.build-ink-bottle{font-size:18px;}.build-inspector-body{padding:12px 2px 5px;}#buildOverlay #closeBuildBtn{min-height:44px;padding:8px 12px;}}
 @media(min-width:601px){#buildOverlay .instrument-hero{width:min(100%,320px);}#buildOverlay .tool-slots{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));}#buildOverlay .build-highlights>div{padding:8px 12px;}}
 @media(min-width:601px){#buildOverlay #buildTool .instrument-hero{margin:-12px auto;}}
+
+/* The PC menu fills the window; combat keeps its bounded world dimensions. */
+html.desktop-app body{padding:0;background:repeating-linear-gradient(90deg,#ffffff03 0 1px,transparent 1px 12px),#304958}
+html.desktop-app #app.menu-view{position:fixed;inset:0;width:100%;height:100dvh;gap:0}
+html.desktop-app #app.menu-view>.panel{width:100%;height:100%;max-width:none;max-height:none;border:0;border-radius:0;box-shadow:none}

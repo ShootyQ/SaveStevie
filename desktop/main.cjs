@@ -28,7 +28,7 @@ else{
   ]));
   const settingsFile=path.join(app.getPath('userData'),'desktop-display.json');
   let display={...defaults};try{display=normalizeDisplay(JSON.parse(fs.readFileSync(settingsFile,'utf8')));}catch{}
-  function snapshot(){return {preferences:{...display},sizes:[...sizes],fullscreen:window?.isFullScreen()||false,windowSize:window?.getContentBounds(),screenSize:window?screen.getDisplayMatching(window.getBounds()).size:null};}
+  function snapshot(){const monitor=window?screen.getDisplayMatching(window.getBounds()):null;return {screenPixels:monitor?{width:Math.round(monitor.size.width*monitor.scaleFactor),height:Math.round(monitor.size.height*monitor.scaleFactor)}:null,scaleFactor:monitor?.scaleFactor||1,preferences:{...display},sizes:[...sizes],fullscreen:window?.isFullScreen()||false,windowSize:window?.getContentBounds(),screenSize:window?screen.getDisplayMatching(window.getBounds()).size:null};}
   function save(){try{fs.mkdirSync(path.dirname(settingsFile),{recursive:true});fs.writeFileSync(settingsFile,JSON.stringify(display));return true;}catch{return false;}}
   function notify(){if(window&&!window.isDestroyed())window.webContents.send('desktop:display:changed',snapshot());}
   function fitWindow(){
@@ -47,7 +47,7 @@ else{
   ipcMain.handle('desktop:display:get',event=>{if(!trusted(event))throw Error('Not available');return snapshot();});
   ipcMain.handle('desktop:display:apply',(event,input)=>{if(!trusted(event))throw Error('Not available');return applyDisplay(input);});
   function createWindow(){
-   window=new BrowserWindow({width:1280,height:900,minWidth:640,minHeight:480,title:'Save Stevie · Alpha '+app.getVersion(),backgroundColor:'#f5efdb',show:false,webPreferences:{nodeIntegration:false,contextIsolation:true,sandbox:true,webSecurity:true,preload:path.join(__dirname,'preload.cjs')}});
+   window=new BrowserWindow({width:1280,height:900,minWidth:640,minHeight:480,title:'Save Stevie · Alpha '+app.getVersion(),backgroundColor:'#304958',show:false,webPreferences:{nodeIntegration:false,contextIsolation:true,sandbox:true,webSecurity:true,preload:path.join(__dirname,'preload.cjs')}});
    window.webContents.setWindowOpenHandler(({url})=>{const target=externalUrl(url);if(target)shell.openExternal(target);return {action:'deny'};});
    window.webContents.on('will-navigate',(event,url)=>{if(new URL(url).origin!==new URL('stevie://game/').origin||!url.startsWith('stevie://game/')){event.preventDefault();const target=externalUrl(url);if(target)shell.openExternal(target);}});
    fitWindow();window.webContents.setZoomFactor(display.uiScale);

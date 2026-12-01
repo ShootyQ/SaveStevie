@@ -2,6 +2,7 @@
 DoodleDefender.systems.desktopUi=function(game){
  const enabled=!!window.stevieDesktop||!!window.matchMedia?.('(hover: hover) and (pointer: fine)').matches;
  document.documentElement?.classList?.toggle('desktop-ui',enabled);
+ document.documentElement?.classList?.toggle('desktop-app',!!window.stevieDesktop);
  const books=new WeakMap(),settingsMenus=new WeakMap();let queued=false;
  function makeTabs(nav,items,select){
   nav.setAttribute('role','tablist');nav.setAttribute('aria-orientation','vertical');
