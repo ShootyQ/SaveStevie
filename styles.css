@@ -1948,3 +1948,14 @@ html body::-webkit-scrollbar,html body *::-webkit-scrollbar{display:none;width:0
 .notebook-scroll-controls button:disabled{opacity:.35}
 .notebook-scroll-controls button:focus-visible{outline:3px dashed #315eb3;outline-offset:2px}
 .beta-node-note>.notebook-scroll-controls{position:sticky;top:-25px;z-index:5;background:#f5eed9ed;transform:rotate(-1deg)}
+
+/* Studio ident: warm light paper preserves the black-and-red logo's contrast. */
+#studioIntro{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;padding:32px;background:#faf8f2;color:#292825;opacity:1}
+#studioIntro[hidden]{display:none!important}
+#studioIntroLogo{display:block;width:min(76vw,820px);max-height:55dvh;object-fit:contain}
+.studio-intro-visible #studioIntroLogo{animation:studioLogoIn .5s ease-out both}
+#studioIntro.studio-intro-leaving{opacity:0;transition:opacity .4s ease-in}
+#skipStudioIntro{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));background:none;border:0;box-shadow:none;color:#655f55;font:16px system-ui,sans-serif;padding:12px 20px;min-height:44px}
+#skipStudioIntro:focus-visible{outline:2px dashed #962323;outline-offset:3px}
+@keyframes studioLogoIn{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#studioIntro{display:none!important}.studio-intro-visible #studioIntroLogo{animation:none}}
