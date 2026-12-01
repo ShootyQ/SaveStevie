@@ -184,6 +184,11 @@ game.dom.$('endlessBtn').onclick=()=>{
   game.state.wave=21;game.state.betweenWaves=false;game.state.inUpgrade=false;game.state.awaitingSpec=false;game.api.startWave();game.api.updateUI()
 };
 document.querySelectorAll('[data-spec]').forEach(el=>el.onclick=()=>game.api.chooseSpecialization(el.dataset.spec));
+window.addEventListener('keydown',e=>{
+  if(!game.state.awaitingSpec||game.dom.specializeOverlay.style.display!=='grid'||game.api.infoOpen()||e.repeat||e.ctrlKey||e.altKey||e.metaKey||e.target?.isContentEditable||['INPUT','TEXTAREA','SELECT'].includes(e.target?.tagName))return;
+  const spec=({1:'defense',2:'ink',3:'chaos'})[e.key];
+  if(spec){e.preventDefault();game.api.chooseSpecialization(spec);}
+});
 game.dom.$('clearBtn').onclick=()=>{
   const refund=Math.min(game.state.stats.maxInk*.18,game.state.walls.reduce((a,w)=>a+w.pts.length,0)*.1);
   game.state.walls=[];game.state.stats.ink=Math.min(game.state.stats.maxInk,game.state.stats.ink+refund);
