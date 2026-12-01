@@ -81,10 +81,11 @@
         </div>
         <h1 class="splash-title">Save <span>Stevie.</span></h1>
         <p class="splash-tagline">Draw walls. Keep Stevie safe.<span id="artworkLoadStatus" class="artwork-load-status" role="status" hidden></span><button class="secondary" id="retryArtworkBtn" hidden>Retry artwork</button></p>
+        <p id="splashProgress" class="splash-progress" hidden></p>
         <button class="paper-slip" id="startBtn">Play <span aria-hidden="true">→</span></button>
         <button class="paper-slip" id="splashHubBtn">Notebook</button>
         <button class="paper-slip" id="splashOptionsBtn">Settings</button><button class="paper-slip desktop-quit-entry" id="splashQuitBtn" hidden>Quit to desktop</button>
-        <div class="splash-footer"><span id="appVersion" class="alpha-version">Alpha 0.1.166</span><small class="copyright-notice">© 2026 ShootyQ. All rights reserved.</small></div>
+        <div class="splash-footer"><span id="appVersion" class="alpha-version">Alpha 0.1.167</span><small class="copyright-notice">© 2026 ShootyQ. All rights reserved.</small></div>
       </div>
     </div>
 
@@ -457,11 +458,12 @@
   </div>
 </div>
 <div class="overlay build-overlay" id="changelogOverlay" style="display:none" role="dialog" aria-modal="true" aria-labelledby="changelogTitle">
-  <div class="cardbox build-box">
+  <div class="cardbox build-box changelog-book">
     <div class="build-heading"><h2 id="changelogTitle">What's new</h2><button id="closeChangelogBtn">Close</button></div>
     <p>Recent updates, newest first. Your run pauses while this screen is open.</p>
     <!-- CHANGELOG: prepend a new article for each future player-facing update. Keep older entries. -->
     <div id="changelogEntries" class="build-upgrades">
+      <article class="build-entry"><h3>Alpha 0.1.167 · Notebook cover, sticky tabs &amp; unified pages</h3><p>The main menu now opens as Stevie’s ruled composition notebook on the classroom desk, with a pinned progress note showing your best wave and saved scraps for returning players. PC Settings uses color-coded notebook divider tabs and paper-styled controls, and Stats, What’s new, Back up &amp; restore, Report a problem and Quit dialogs all share the same rescued-paper notebook look.</p></article>
       <article class="build-entry"><h3>Alpha 0.1.166 · Studio hello, compact intros &amp; cleaner desk feel</h3><p>A brief ShootyQ Labs logo intro now welcomes you before the menu (click, tap or press a key to skip; reduced-motion bypasses it). Monster introductions use a compact notebook panel on PC, and leaving the window only shows Saved your place during active gameplay. Game text no longer highlights when dragged, and artwork stays on the page instead of creating browser drag previews while text fields and backups stay selectable.</p></article>
       <article class="build-entry"><h3>Alpha 0.1.165 · Paper combat HUD, desk framing &amp; mid-run spreads</h3><p>The live ink, Stevie health, wave timer, Freehand, score and boss warning meters now match Stevie’s notebook with hand-shaded bars, sketched tracks and paper slips, and the PC playfield rests as a stacked notebook page on a classroom desk. Upgrade choices, Choose a Direction (now with 1–3 shortcuts), Doodle Scraps and the Build Inspector all use unified paper spreads, taped cards and consistent paper buttons while keeping touch play compact.</p></article>
       <article class="build-entry"><h3>Alpha 0.1.164 · Ready for the PC notebook</h3><p>The Windows desktop package now launches through savestevie.exe for consistent Steam setup. The PC menu fills the window edge to edge, and display settings distinguish physical screen resolution from Windows scaling. Notebook pages use paper arrow tabs instead of browser scrollbars, and wave reports scroll as one page with Next page kept visible.</p></article>

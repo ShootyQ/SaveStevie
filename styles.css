@@ -2256,5 +2256,172 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,[contenteditable]:not([contenteditable="false"]){-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 img{-webkit-user-drag:none;-webkit-touch-callout:none}
 
+/* Phase 4: Notebook cover main menu, sticky-tab settings, and unified secondary pages. */
+#startOverlay{
+  --cover-title:#24323b;--cover-accent:#2f5eb0;--cover-copy:#4a555b;--cover-footer:#6b614e;
+  background:
+    radial-gradient(ellipse 90% 65% at 50% 6%,rgba(255,244,214,.11),transparent 62%),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 1px,transparent 1px 14px),
+    linear-gradient(180deg,var(--desk-highlight) 0%,var(--desk-bg) 52%,var(--desk-shadow) 100%);
+}
+html.native-app #startOverlay{background:repeating-linear-gradient(0deg,#f7f1df 0 27px,#d9e2e7 27px 28px)}
+#startOverlay .splash-box{
+  position:relative;width:min(100%,880px);
+  padding:28px 36px 22px 60px;
+  grid-template-areas:'art title' 'art tagline' 'art progress' 'art start' 'art hub' 'art settings' 'footer footer';
+  gap:10px 30px;
+  background:
+    linear-gradient(90deg,transparent 42px,rgba(214,134,134,.34) 42px 43.5px,transparent 43.5px),
+    repeating-linear-gradient(0deg,#fffaf0 0 27px,rgba(164,188,206,.24) 27px 28px);
+  border:2px solid #8c7d61;border-radius:6px 16px 12px 6px;
+  box-shadow:0 3px 0 #ebe3cd,0 7px 0 #dfd5bc,0 11px 0 #c6b898,0 22px 54px rgba(10,16,20,.46);
+}
+#startOverlay .splash-box:has(#splashQuitBtn:not([hidden])){
+  grid-template-areas:'art title' 'art tagline' 'art progress' 'art start' 'art hub' 'art settings' 'art quit' 'footer footer';
+}
+#startOverlay .splash-box::before{
+  display:block;content:'';position:absolute;left:14px;top:24px;width:14px;height:calc(100% - 48px);
+  background:radial-gradient(circle,var(--desk-bg) 0 5px,#c1b398 5px 6px,transparent 6.5px) center top/14px 48px repeat-y;
+  pointer-events:none;
+}
+#startOverlay .splash-art{filter:drop-shadow(1px 3px 3px rgba(88,74,48,.22))}
+#startOverlay .splash-tagline{margin:0 0 2px}
+#startOverlay .splash-progress{
+  grid-area:progress;justify-self:center;margin:0 0 4px;padding:3px 13px;
+  font-family:var(--font-hand);font-size:18px;line-height:1.15;color:#544b39;
+  background:#fff2c6;border:1px dashed #b79c59;border-radius:3px 7px 4px 5px;
+  box-shadow:1px 2px 0 rgba(108,88,42,.18);transform:rotate(-.6deg);
+}
+#startOverlay .splash-progress[hidden]{display:none}
+#startOverlay .splash-footer{margin-top:8px}
+@media(max-width:600px){
+  #startOverlay .splash-box,
+  #startOverlay .splash-box:has(#splashQuitBtn:not([hidden])){
+    padding:18px 16px;border-radius:6px 12px 10px 6px;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:'title' 'art' 'tagline' 'progress' 'start' 'hub' 'settings' 'footer';
+    background:repeating-linear-gradient(0deg,#fffaf0 0 27px,rgba(164,188,206,.22) 27px 28px);
+  }
+  #startOverlay .splash-box:has(#splashQuitBtn:not([hidden])){
+    grid-template-areas:'title' 'art' 'tagline' 'progress' 'start' 'hub' 'settings' 'quit' 'footer';
+  }
+  #startOverlay .splash-box::before{display:none}
+  #startOverlay .splash-progress{font-size:16px;padding:2px 10px}
+}
+@media(max-height:520px){
+  #startOverlay .splash-box{padding:12px 18px 10px 44px;gap:6px 22px}
+  #startOverlay .splash-progress{display:none}
+}
+html.native-app #startOverlay .splash-box{border:0;box-shadow:none;padding:18px 16px;background:transparent}
+html.native-app #startOverlay .splash-box::before{display:none}
+
+/* Settings: colored notebook divider tabs and paper form controls on PC. */
+html.desktop-ui #optionsOverlay .desktop-settings .desktop-settings-nav{gap:9px;padding:6px 14px 6px 2px}
+html.desktop-ui #optionsOverlay .desktop-settings .desktop-settings-nav button{
+  --tab-accent:#4672c4;
+  position:relative;width:100%;text-align:left;padding:8px 12px 8px 14px;
+  background:#f1e8d2;color:#4a565d;border:1.5px solid #b5a687;border-left:5px solid var(--tab-accent);
+  border-radius:4px 10px 8px 4px;box-shadow:1px 2px 0 rgba(114,103,79,.22);
+  font-family:var(--font-hand);font-size:21px;line-height:1.1;
+  transition:transform .12s,background-color .12s,box-shadow .12s;
+}
+html.desktop-ui #optionsOverlay .desktop-settings .desktop-settings-nav button:hover:not([aria-selected=true]){
+  background:#faf3e0;transform:translateX(2px);
+}
+html.desktop-ui #optionsOverlay .desktop-settings .desktop-settings-nav button[aria-selected=true]{
+  background:#fffdf5;color:var(--ink-blue);border-color:var(--tab-accent);border-left-width:6px;
+  box-shadow:2px 3px 0 rgba(88,74,48,.26);transform:translateX(4px);
+}
+#desktopSoundPanelTab{--tab-accent:#4672c4}
+#desktopControlsPanelTab{--tab-accent:#457a50}
+#desktopDisplayPanelTab{--tab-accent:#c48c28}
+#desktopNotebookPanelTab{--tab-accent:#8253b8}
+#desktopSavePanelTab{--tab-accent:#b06548}
+#desktopTestPanelTab{--tab-accent:#667078}
+#optionsOverlay .options-book select{
+  background:var(--paper-bright);color:var(--ink-graphite);border:1.5px solid var(--paper-edge);
+  border-radius:4px 7px 5px 6px;box-shadow:inset 0 1px 2px rgba(77,65,45,.1);padding:6px 10px;
+}
+html.desktop-ui #optionsOverlay .desktop-control-map dd{
+  background:var(--paper-bright);border:1px dashed #b2a384;border-radius:4px 6px 4px 5px;color:var(--ink-graphite);
+}
+
+/* Secondary notebook pages: Stats, What's new, Back up, Report, and Quit. */
+#statisticsOverlay .statistics-book,
+#changelogOverlay .changelog-book,
+#backupOverlay .report-book,
+#reportOverlay .report-book{
+  background:#f6f0df url('assets/art/ui/recess-sheet.svg') center/100% 100% no-repeat;
+  border:0;border-radius:8px 16px 10px 14px;padding:24px 28px;
+  box-shadow:5px 8px 0 rgba(48,39,25,.28),0 18px 48px rgba(0,0,0,.36);
+}
+#statisticsOverlay .build-heading,
+#changelogOverlay .build-heading,
+#backupOverlay .build-heading,
+#reportOverlay .build-heading{
+  background:transparent;border-bottom:1px dashed #b9aa87;margin-bottom:12px;padding-bottom:10px;
+}
+#statisticsOverlay .build-heading h2,
+#changelogOverlay .build-heading h2,
+#backupOverlay .build-heading h2,
+#reportOverlay .build-heading h2{
+  font-family:var(--font-hand);font-size:38px;font-weight:400;line-height:1.05;color:var(--ink-blue);margin:2px 0 0;
+}
+#statisticsOverlay .section-kicker,
+#backupOverlay .section-kicker,
+#reportOverlay .section-kicker{
+  font-family:var(--font-hand);font-size:15px;letter-spacing:.4px;color:var(--ink-muted);
+}
+#statisticsOverlay h3,#backupOverlay h3{
+  font-family:var(--font-hand);font-size:26px;font-weight:400;color:var(--ink-blue);margin:14px 0 8px;text-align:left;
+}
+#statisticsOverlay .journal-grid>div{
+  background:var(--paper-bright);border:1.5px solid #c5b796;border-radius:4px 9px 5px 7px;
+  box-shadow:1px 2px 0 rgba(88,74,48,.14);
+}
+#statisticsOverlay .journal-progress{
+  background:#ebe2cc;border:1.5px solid #96876b;border-radius:4px 7px 5px 6px;overflow:hidden;
+}
+#statisticsOverlay #statisticsProgressBar{
+  background-color:#4b7f54;
+  background-image:repeating-linear-gradient(-45deg,rgba(255,255,255,.15) 0 4px,transparent 4px 8px);
+}
+#changelogOverlay .build-entry{
+  background:var(--paper-bright);border:1.5px solid #c5b796;border-left:4px solid var(--ink-blue);
+  border-radius:4px 9px 5px 7px;box-shadow:1px 2px 0 rgba(88,74,48,.14);padding:12px 14px;
+}
+#changelogOverlay .build-entry h3{
+  font-family:var(--font-hand);font-size:23px;font-weight:400;color:var(--ink-blue);margin:0 0 6px;text-align:left;
+}
+#changelogOverlay .build-entry p{text-align:left;margin:0;font-size:13.5px;line-height:1.5;color:#3d494f}
+#backupOverlay .report-book textarea,#reportOverlay .report-book textarea{
+  border:1.5px dashed var(--paper-edge);border-radius:4px 9px 5px 7px;background:var(--paper-bright);
+  box-shadow:inset 0 1px 3px rgba(77,65,45,.1);
+}
+#backupOverlay .report-book label,#reportOverlay .report-book label{
+  font-family:var(--font-hand);font-size:20px;font-weight:400;color:var(--ink-green);text-align:left;
+}
+#reportOverlay .report-link{
+  font-family:var(--font-hand);font-size:21px;font-weight:400;padding:8px 16px;
+  border:1.5px solid #597654;border-radius:var(--paper-radius);background:#e4f0d8;color:var(--ink-green);
+  box-shadow:2px 3px 0 rgba(70,92,66,.3);
+}
+#desktopQuitOverlay .desktop-quit-note{
+  border:0;border-radius:8px 15px 10px 12px;padding:26px 28px;
+  box-shadow:5px 8px 0 rgba(48,39,25,.28),0 18px 46px rgba(0,0,0,.38);
+}
+#desktopQuitOverlay .desktop-quit-note p{color:#495459;font-size:15px}
+@media(max-width:600px){
+  #statisticsOverlay .statistics-book,#changelogOverlay .changelog-book,
+  #backupOverlay .report-book,#reportOverlay .report-book{padding:16px 14px}
+  #statisticsOverlay .build-heading h2,#changelogOverlay .build-heading h2,
+  #backupOverlay .build-heading h2,#reportOverlay .build-heading h2{font-size:30px}
+}
+@media(prefers-reduced-motion:reduce){
+  html.desktop-ui #optionsOverlay .desktop-settings .desktop-settings-nav button{transition:none}
+  html.desktop-ui #optionsOverlay .desktop-settings .desktop-settings-nav button[aria-selected=true]{transform:none}
+}
+
+
 
 
