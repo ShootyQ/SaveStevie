@@ -1948,3 +1948,8 @@ html body::-webkit-scrollbar,html body *::-webkit-scrollbar{display:none;width:0
 .notebook-scroll-controls button:disabled{opacity:.35}
 .notebook-scroll-controls button:focus-visible{outline:3px dashed #315eb3;outline-offset:2px}
 .beta-node-note>.notebook-scroll-controls{position:sticky;top:-25px;z-index:5;background:#f5eed9ed;transform:rotate(-1deg)}
+
+/* Game screens behave like a game, with editable/copyable fields kept usable. */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,[contenteditable]:not([contenteditable="false"]){-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+img{-webkit-user-drag:none;-webkit-touch-callout:none}
