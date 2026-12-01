@@ -1291,3 +1291,7 @@ The selected color now tints preview and drawn walls, retaining elemental glyphs
 ### Tabbed build inspector · Alpha 0.1.163
 
 Your Tool & Build is one sheet with Tool, Upgrades, Synergies and Stats tabs on desktop and touch. It bypasses automatic notebook pagination, keeps Close and the tabs fixed, and scrolls only the selected tab content. Every opening returns to the tool summary at the top. Tabs support Left/Right and Home/End navigation.
+
+### Windows PC package · Alpha 0.1.164
+
+Run `npm run desktop:windows` to create the Windows x64 ZIP in `_desktop/clients`. Extract the complete archive and launch `savestevie.exe`; keep its accompanying files together. For Steam, upload the contents of the extracted game folder with `savestevie.exe` at the depot root, set the launch executable to `savestevie.exe`, and choose Windows / 64-bit. Steam Cloud and directional audio are not included in this update.
