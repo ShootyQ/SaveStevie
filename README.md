@@ -1291,3 +1291,11 @@ The selected color now tints preview and drawn walls, retaining elemental glyphs
 ### Tabbed build inspector · Alpha 0.1.163
 
 Your Tool & Build is one sheet with Tool, Upgrades, Synergies and Stats tabs on desktop and touch. It bypasses automatic notebook pagination, keeps Close and the tabs fixed, and scrolls only the selected tab content. Every opening returns to the tool summary at the top. Tabs support Left/Right and Home/End navigation.
+
+### Windows PC package · Alpha 0.1.164
+
+Run `npm run desktop:windows` to create the Windows x64 ZIP in `_desktop/clients`. Extract the complete archive and launch `savestevie.exe`; keep its accompanying files together. For Steam, upload the contents of the extracted game folder with `savestevie.exe` at the depot root, set the launch executable to `savestevie.exe`, and choose Windows / 64-bit. Steam Cloud and directional audio are not included in this update.
+
+The native PC menu background fills the window, including fullscreen, while combat keeps its existing size limits. Display status reports the actual fullscreen state, physical monitor pixels and OS display scaling. Windows GPU selection is managed under Settings → System → Display → Graphics for `savestevie.exe`.
+
+Notebook reports and Scrap Tree upgrade notes hide browser scrollbar chrome and provide paper up/down tabs when content overflows. Mouse wheel, touch scrolling, keyboard focus and scroll keys remain available. The wave report scrolls as one region; Next page stays visible. Verify with `tests/browser-notebook-scroll.cjs` and `tests/browser-beta-control-cues.cjs`.

@@ -7,8 +7,10 @@ DoodleDefender.systems.desktopDisplay=function(game){
   if(snapshot?.preferences)preferences={...snapshot.preferences};
   for(const [key,id] of [['mode','desktopWindowMode'],['resolution','desktopResolution'],['uiScale','desktopUiScale'],['renderScale','desktopRenderScale'],['frameLimit','desktopFrameLimit']])game.dom.$(id).value=String(preferences[key]);
   game.dom.$('desktopResolution').disabled=preferences.mode==='fullscreen';
-  const size=snapshot?.windowSize,screen=snapshot?.screenSize;
-  game.dom.$('desktopDisplayStatus').textContent=(preferences.mode==='fullscreen'&&screen?'Fullscreen · '+screen.width+' × '+screen.height:size?'Window · '+size.width+' × '+size.height:'Choose your display settings.')+(snapshot?.saved===false?' Changes work for this visit; settings could not be saved.':'');
+  const size=snapshot?.windowSize,screen=snapshot?.screenPixels||snapshot?.screenSize;
+  const fullscreen=snapshot?.fullscreen===true;
+  const scaling=snapshot?.scaleFactor&&snapshot.scaleFactor!==1?' · '+Math.round(snapshot.scaleFactor*100)+'% display scaling':'';
+  game.dom.$('desktopDisplayStatus').textContent=(fullscreen&&screen?'Fullscreen · '+screen.width+' × '+screen.height+' physical pixels'+scaling:size?'Window · '+size.width+' × '+size.height:'Choose your display settings.')+(snapshot?.saved===false?' Changes work for this visit; settings could not be saved.':'');
  }
  async function applyDesktopDisplay(reset=false){
   if(!bridge||busy)return;busy=true;game.dom.$('desktopApplyDisplay').disabled=true;
