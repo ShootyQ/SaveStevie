@@ -1934,3 +1934,17 @@ html.desktop-ui #app > .hud{width:100%;max-width:1286px;align-self:center}
 html.desktop-app body{padding:0;background:repeating-linear-gradient(90deg,#ffffff03 0 1px,transparent 1px 12px),#304958}
 html.desktop-app #app.menu-view{position:fixed;inset:0;width:100%;height:100dvh;gap:0}
 html.desktop-app #app.menu-view>.panel{width:100%;height:100%;max-width:none;max-height:none;border:0;border-radius:0;box-shadow:none}
+
+/* Notebook pages scroll without browser chrome. Wheel, touch and keys remain available. */
+html body,html body *{scrollbar-width:none!important}
+html body::-webkit-scrollbar,html body *::-webkit-scrollbar{display:none;width:0;height:0}
+#app #waveOverlay{overflow:hidden}
+#app #waveOverlay .wave-clear-book{max-height:calc(100% - 12px);min-height:0}
+#app #waveOverlay .wave-summary-body{overscroll-behavior:contain}
+#app #waveOverlay .performance-details[open]{max-height:none;overflow:visible}
+.notebook-scroll-controls{display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-shrink:0;padding:4px 8px;font:16px 'Stevie Pencil',cursive;color:#586a55}
+.notebook-scroll-controls[hidden]{display:none!important}
+.notebook-scroll-controls button{width:44px;min-height:36px;padding:2px 8px;background:#fff5d5;border:1px dashed #8c8062;border-radius:3px 7px 2px 5px;box-shadow:1px 2px #75664a33;color:#365c51;font:23px 'Stevie Pencil',cursive}
+.notebook-scroll-controls button:disabled{opacity:.35}
+.notebook-scroll-controls button:focus-visible{outline:3px dashed #315eb3;outline-offset:2px}
+.beta-node-note>.notebook-scroll-controls{position:sticky;top:-25px;z-index:5;background:#f5eed9ed;transform:rotate(-1deg)}

@@ -114,5 +114,24 @@ DoodleDefender.systems.desktopUi=function(game){
   new MutationObserver(changes=>{if(queued||!changes.some(c=>c.target.closest?.('.cardbox')&&!c.target.closest('.desktop-page-nav')))return;queued=true;requestAnimationFrame(()=>{queued=false;prepareDesktopPages();game.api.updateStevieGuides?.();});}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
   window.addEventListener('resize',()=>prepareDesktopPages());
  }
+ // Paper arrow tabs supplement wheel, touch and keyboard scrolling.
+ if(typeof ResizeObserver==='function')for(const [selector,label] of [['#waveOverlay .wave-summary-body','Wave report'],['#betaNodeNote','Upgrade note']]){
+  const page=document.querySelector(selector);if(!page)continue;
+  page.tabIndex=0;page.setAttribute('aria-label',label);
+  const controls=document.createElement('div');controls.className='notebook-scroll-controls';
+  const hint=document.createElement('span');hint.textContent='More on this page';controls.appendChild(hint);
+  const buttons=[['↑','Scroll '+label.toLowerCase()+' up',-1],['↓','Scroll '+label.toLowerCase()+' down',1]].map(([text,label,direction])=>{
+   const button=document.createElement('button');button.type='button';button.textContent=text;button.setAttribute('aria-label',label);
+   button.onclick=()=>page.scrollBy({top:direction*Math.max(100,page.clientHeight*.65),behavior:'auto'});controls.appendChild(button);return button;
+  });
+  if(selector==='#betaNodeNote')page.prepend(controls);else page.after(controls);
+  function update(){
+   const visible=page.getClientRects().length>0,overflow=page.scrollHeight>page.clientHeight+2;
+   const hidden=!visible||!overflow;if(controls.hidden!==hidden)controls.hidden=hidden;buttons[0].disabled=page.scrollTop<=1;buttons[1].disabled=page.scrollTop+page.clientHeight>=page.scrollHeight-2;
+  }
+  page.addEventListener('scroll',update,{passive:true});new ResizeObserver(update).observe(page);
+  new MutationObserver(update).observe(page,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','open']});
+  window.addEventListener('resize',update);update();
+ }
  const api={syncDesktopRewardPanel,desktopUiEnabled:()=>enabled,prepareDesktopPages,revealDesktopTarget};Object.assign(game.api,api);return api;
 };
