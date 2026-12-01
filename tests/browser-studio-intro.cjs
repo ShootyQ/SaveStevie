@@ -8,8 +8,7 @@ const root=path.resolve(__dirname,'..');
    if(name==='assets/branding/shootyq-labs-logo.png'){
     if(scenario==='missing')return route.fulfill({status:404,body:''});
     if(scenario==='slow')await new Promise(r=>setTimeout(r,1500));
-    // Fixture only: approved studio art is not available in this test environment.
-    return route.fulfill({contentType:'image/png',body:fs.readFileSync(path.join(root,'assets/art/stevie.png'))});
+    return route.fulfill({contentType:'image/png',body:fs.readFileSync(path.join(root,'assets/branding/shootyq-labs-logo.png'))});
    }
    if(name==='index.html')return route.fulfill({contentType:'text/html',body:'<link rel="stylesheet" href="styles.css"><body><main id="app"><button id="startBtn">Play</button></main><section id="studioIntro" hidden role="dialog" aria-modal="true"><img id="studioIntroLogo" alt="ShootyQ Labs"><button id="skipStudioIntro">Skip</button></section><script src="js/studio-intro.js"></script>'});
    return route.fulfill({contentType:name.endsWith('.js')?'text/javascript':'text/css',body:fs.readFileSync(path.join(root,name))});

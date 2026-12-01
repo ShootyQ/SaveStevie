@@ -1304,4 +1304,4 @@ Notebook reports and Scrap Tree upgrade notes hide browser scrollbar chrome and 
 
 The startup-only studio ident uses `assets/branding/shootyq-labs-logo.png` on a light background. It fades in, briefly holds, and fades into the menu in about 2.2 seconds. Click/tap or press a key to skip. Reduced-motion users bypass it; missing or slow artwork never blocks the menu. It is silent and has no loading progress indicator. Underlying controls are inert during the ident and focus returns to Play afterward. No save data or preferences are changed. Test with `tests/browser-studio-intro.cjs`.
 
-The exact approved PNG must be attached and committed before this draft is ready; the artwork was generated in chat but was not saved to the workspace. The test substitutes an existing image only as a decode/layout fixture, not as studio branding.
+The exact approved original PNG is preserved in `assets/branding`, with dimensions and checksum recorded alongside it. The intro browser tests use the approved artwork.
