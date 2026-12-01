@@ -1948,3 +1948,11 @@ html body::-webkit-scrollbar,html body *::-webkit-scrollbar{display:none;width:0
 .notebook-scroll-controls button:disabled{opacity:.35}
 .notebook-scroll-controls button:focus-visible{outline:3px dashed #315eb3;outline-offset:2px}
 .beta-node-note>.notebook-scroll-controls{position:sticky;top:-25px;z-index:5;background:#f5eed9ed;transform:rotate(-1deg)}
+
+/* A single monster gets a readable note, not an ultrawide strip. */
+html.desktop-ui #monsterIntroOverlay .monster-book{width:min(760px,94vw);overflow:hidden}
+html.desktop-ui #monsterIntroOverlay .monster-book:has(#monsterIntroCards>article:nth-child(2)){width:min(1040px,94vw)}
+html.desktop-ui #monsterIntroOverlay .monster-intro-footer{flex-wrap:wrap}
+html.desktop-ui #monsterIntroOverlay .monster-intro-footer>label{flex:1 1 210px}
+html.desktop-ui #monsterIntroOverlay #continueMonsterIntroBtn{flex:0 1 260px}
+@media(max-height:650px){html.desktop-ui #monsterIntroOverlay .monster-book{padding:12px;gap:5px}html.desktop-ui #monsterIntroCards .monster-card{padding:10px}html.desktop-ui #monsterIntroCards .monster-card p{font-size:13px;line-height:1.25;margin:5px 0}html.desktop-ui #monsterIntroOverlay .monster-intro-footer{padding:4px 8px;gap:8px}}

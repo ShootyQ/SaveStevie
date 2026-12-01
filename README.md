@@ -1299,3 +1299,7 @@ Run `npm run desktop:windows` to create the Windows x64 ZIP in `_desktop/clients
 The native PC menu background fills the window, including fullscreen, while combat keeps its existing size limits. Display status reports the actual fullscreen state, physical monitor pixels and OS display scaling. Windows GPU selection is managed under Settings → System → Display → Graphics for `savestevie.exe`.
 
 Notebook reports and Scrap Tree upgrade notes hide browser scrollbar chrome and provide paper up/down tabs when content overflows. Mouse wheel, touch scrolling, keyboard focus and scroll keys remain available. The wave report scrolls as one region; Next page stays visible. Verify with `tests/browser-notebook-scroll.cjs` and `tests/browser-beta-control-cues.cjs`.
+
+### Compact introductions and focus pause · Alpha 0.1.166
+
+Single-monster introductions are capped at 760 CSS pixels; multi-monster notes at 1040, bounded to the viewport with their action on the same screen. The desktop focus-resume popup now applies only during active playable gameplay. Already-paused menus, monster introductions and between-wave/reward screens retain their own state when the window loses focus.
