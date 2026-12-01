@@ -108,21 +108,35 @@
       </div>
     </div>
 
-    <div class="overlay" id="specializeOverlay" style="display:none">
-      <div class="cardbox">
-        <h2>Choose a Direction</h2>
-        <p>This only weights future upgrade rolls. It does not lock you into a class.</p>
+    <div class="overlay" id="specializeOverlay" style="display:none" role="dialog" aria-modal="true" aria-labelledby="specializeTitle">
+      <div class="cardbox specialize-book">
+        <span class="section-kicker">PICK YOUR STYLE</span>
+        <h2 id="specializeTitle">Choose a Direction</h2>
+        <p class="specialize-intro">This only weights future upgrade rolls. It does not lock you into a class.</p>
         <div class="specialize">
-          <div class="scard" data-spec="defense">
-            <h3>Fortress</h3><p>More wall durability, repair, geometry, and defensive cards.</p>
-          </div>
-          <div class="scard" data-spec="ink">
-            <h3>Ink Alchemist</h3><p>More elemental inks, damage effects, and synergy pieces.</p>
-          </div>
-          <div class="scard" data-spec="chaos">
-            <h3>Chaos</h3><p>Better rarity odds and stranger cards, but enemies become 8% tougher.</p>
-          </div>
+          <button type="button" class="scard" data-spec="defense">
+            <kbd class="spec-key" aria-hidden="true">1</kbd>
+            <img class="spec-art" src="assets/art/upgrades/fortress-geometry.svg" alt="" width="64" height="64">
+            <h3>Fortress</h3>
+            <p>More wall durability, repair, geometry, and defensive cards.</p>
+            <span class="spec-tag">Walls &amp; defense</span>
+          </button>
+          <button type="button" class="scard" data-spec="ink">
+            <kbd class="spec-key" aria-hidden="true">2</kbd>
+            <img class="spec-art" src="assets/art/fire.png" alt="" width="64" height="64">
+            <h3>Ink Alchemist</h3>
+            <p>More elemental inks, damage effects, and synergy pieces.</p>
+            <span class="spec-tag">Inks &amp; synergies</span>
+          </button>
+          <button type="button" class="scard" data-spec="chaos">
+            <kbd class="spec-key" aria-hidden="true">3</kbd>
+            <img class="spec-art" src="assets/art/chaos.png" alt="" width="64" height="64">
+            <h3>Chaos</h3>
+            <p>Better rarity odds and stranger cards, but enemies become 8% tougher.</p>
+            <span class="spec-tag">Rarity &amp; risk</span>
+          </button>
         </div>
+        <p class="specialize-keys">Press <kbd>1</kbd>–<kbd>3</kbd> or click a card to choose</p>
       </div>
     </div>
 
@@ -443,7 +457,7 @@
     <p>Recent updates, newest first. Your run pauses while this screen is open.</p>
     <!-- CHANGELOG: prepend a new article for each future player-facing update. Keep older entries. -->
     <div id="changelogEntries" class="build-upgrades">
-      <article class="build-entry"><h3>Alpha 0.1.165 · Paper combat HUD &amp; desk framing</h3><p>The live ink, Stevie health, wave timer, Freehand, score and boss warning meters now match Stevie’s notebook with hand-shaded bars, sketched tracks and paper slips. On PC, the playfield rests as a stacked notebook page on a classroom desk, and standard menu buttons and keycap badges now share a consistent paper style across overlays while keeping touch play compact.</p></article>
+      <article class="build-entry"><h3>Alpha 0.1.165 · Paper combat HUD, desk framing &amp; mid-run spreads</h3><p>The live ink, Stevie health, wave timer, Freehand, score and boss warning meters now match Stevie’s notebook with hand-shaded bars, sketched tracks and paper slips, and the PC playfield rests as a stacked notebook page on a classroom desk. Upgrade choices, Choose a Direction (now with 1–3 shortcuts), Doodle Scraps and the Build Inspector all use unified paper spreads, taped cards and consistent paper buttons while keeping touch play compact.</p></article>
       <article class="build-entry"><h3>Alpha 0.1.164 · Ready for the PC notebook</h3><p>The Windows desktop package now launches through savestevie.exe for consistent Steam setup. The PC menu fills the window edge to edge, and display settings distinguish physical screen resolution from Windows scaling. Notebook pages use paper arrow tabs instead of browser scrollbars, and wave reports scroll as one page with Next page kept visible.</p></article>
       <article class="build-entry"><h3>Alpha 0.1.163 · One pencil case, four tabs</h3><p>Your Tool &amp; Build is now one notebook panel with Tool, Upgrades, Synergies and Stats tabs on desktop and mobile. Your pencil, effect slots, ink bottle and key totals appear immediately. Long lists scroll inside the panel; the Close button and tabs stay visible. Removed the automatic page splitting that could leave the first page blank.</p></article>
       <article class="build-entry"><h3>Alpha 0.1.162 · Put that ink to work</h3><p>Your equipped Weird Ink Club bottle now colors your drawn lines and grants +1% per rank to its specialty: wall damage, ink capacity, paper-ball firing speed, elemental status duration, turret lifetime, eraser radius, wall durability or paper-ball damage. One bottle is locked in when a run starts; elemental animations keep their familiar colors. Inspect your build to see the active bottle and bonus.</p></article>
