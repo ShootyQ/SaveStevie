@@ -77,6 +77,8 @@ function toggleScreen(){
   if(document.fullscreenElement){try{document.exitFullscreen()?.catch(()=>{});}catch{}}else enterScreen();
 }
 function bind() {
+// Includes artwork inserted later in reports, discoveries and upgrade cards.
+document.addEventListener?.('dragstart',event=>{if(event.target?.closest?.('img'))event.preventDefault();});
 const canQuit=typeof window.stevieDesktop?.quit==='function';
 for(const id of ['splashQuitBtn','pauseQuitBtn','settingsQuitBtn']){game.dom.$(id).hidden=!canQuit;game.dom.$(id).onclick=()=>{if(canQuit)game.api.openInfo('desktopQuit');};}
 game.dom.$('desktopQuitCancel').onclick=()=>game.api.closeInfo();
