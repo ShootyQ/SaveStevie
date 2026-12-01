@@ -12,15 +12,15 @@
     <div class="hud">
       <div class="box inkbox">
         <div class="barlabel"><span id="inkLabel">INK</span> <span id="inkText"></span></div>
-        <div id="inkBar" class="bar"></div>
+        <div class="bar-track"><div id="inkBar" class="bar"></div></div>
       </div>
       <div class="box hpbox">
-        <div class="barlabel">STEVIE <span id="hpText"></span></div>
-        <div id="hpBar" class="bar"></div>
+        <div class="barlabel"><span>STEVIE</span> <span id="hpText"></span></div>
+        <div class="bar-track"><div id="hpBar" class="bar"></div></div>
       </div>
       <div class="box timer">
         <div class="barlabel"><span class="wave-number">W<span id="liveWave">1</span></span><span id="waveCountdown"> · <span id="timeText">60</span>s</span></div>
-        <div id="timeBar" class="bar"></div>
+        <div class="bar-track"><div id="timeBar" class="bar"></div></div>
       </div>
       <button id="quickBuildBtn" class="desktop-run-build" hidden title="Inspect your pencil, upgrades, synergies and Doodle Scraps (B)">Build <kbd>B</kbd></button>
     </div>
@@ -33,13 +33,9 @@
 
     <div id="bossOvertime" role="status" style="display:none"></div>
     <div class="inktags" id="inkTags"></div>
-    <div id="freehandMeter" style="display:none;position:absolute;left:10px;top:92px;width:190px;
-      background:rgba(255,255,255,.9);border:2px solid rgba(31,42,51,.15);border-radius:12px;padding:6px 8px;
-      pointer-events:none;box-shadow:0 2px 0 rgba(0,0,0,.04)">
-      <div style="font-size:10px;font-weight:1000;margin-bottom:4px">FREEHAND <span id="freehandText"></span></div>
-      <div style="height:9px;background:rgba(31,42,51,.1);border-radius:999px;overflow:hidden">
-        <div id="freehandBar" style="height:100%;width:0%;background:#8456c9"></div>
-      </div>
+    <div id="freehandMeter" class="freehand-meter" style="display:none">
+      <div class="freehand-label"><span>FREEHAND</span> <span id="freehandText"></span></div>
+      <div class="freehand-track"><div id="freehandBar" class="bar"></div></div>
     </div>
     <div id="upgradeList"></div>
     <aside id="scoreHud" class="score-hud" hidden aria-label="Run score and kill streak"><strong id="liveScore">Score 0</strong><span id="liveScoreStreak">Far kills earn more</span><div class="score-streak-track" aria-hidden="true"><span id="scoreStreakBar"></span></div></aside>
@@ -83,7 +79,7 @@
         <button class="paper-slip" id="startBtn">Play <span aria-hidden="true">→</span></button>
         <button class="paper-slip" id="splashHubBtn">Notebook</button>
         <button class="paper-slip" id="splashOptionsBtn">Settings</button><button class="paper-slip desktop-quit-entry" id="splashQuitBtn" hidden>Quit to desktop</button>
-        <div class="splash-footer"><span id="appVersion" class="alpha-version">Alpha 0.1.164</span><small class="copyright-notice">© 2026 ShootyQ. All rights reserved.</small></div>
+        <div class="splash-footer"><span id="appVersion" class="alpha-version">Alpha 0.1.165</span><small class="copyright-notice">© 2026 ShootyQ. All rights reserved.</small></div>
       </div>
     </div>
 
@@ -447,6 +443,7 @@
     <p>Recent updates, newest first. Your run pauses while this screen is open.</p>
     <!-- CHANGELOG: prepend a new article for each future player-facing update. Keep older entries. -->
     <div id="changelogEntries" class="build-upgrades">
+      <article class="build-entry"><h3>Alpha 0.1.165 · Paper combat HUD &amp; desk framing</h3><p>The live ink, Stevie health, wave timer, Freehand, score and boss warning meters now match Stevie’s notebook with hand-shaded bars, sketched tracks and paper slips. On PC, the playfield rests as a stacked notebook page on a classroom desk, and standard menu buttons and keycap badges now share a consistent paper style across overlays while keeping touch play compact.</p></article>
       <article class="build-entry"><h3>Alpha 0.1.164 · Ready for the PC notebook</h3><p>The Windows desktop package now launches through savestevie.exe for consistent Steam setup. The PC menu fills the window edge to edge, and display settings distinguish physical screen resolution from Windows scaling. Notebook pages use paper arrow tabs instead of browser scrollbars, and wave reports scroll as one page with Next page kept visible.</p></article>
       <article class="build-entry"><h3>Alpha 0.1.163 · One pencil case, four tabs</h3><p>Your Tool &amp; Build is now one notebook panel with Tool, Upgrades, Synergies and Stats tabs on desktop and mobile. Your pencil, effect slots, ink bottle and key totals appear immediately. Long lists scroll inside the panel; the Close button and tabs stay visible. Removed the automatic page splitting that could leave the first page blank.</p></article>
       <article class="build-entry"><h3>Alpha 0.1.162 · Put that ink to work</h3><p>Your equipped Weird Ink Club bottle now colors your drawn lines and grants +1% per rank to its specialty: wall damage, ink capacity, paper-ball firing speed, elemental status duration, turret lifetime, eraser radius, wall durability or paper-ball damage. One bottle is locked in when a run starts; elemental animations keep their familiar colors. Inspect your build to see the active bottle and bonus.</p></article>
