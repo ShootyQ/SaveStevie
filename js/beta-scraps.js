@@ -166,7 +166,7 @@ DoodleDefender.systems.betaScraps=function(game){
    const edge=(w,h)=>Math.min((w/2+14)/Math.max(Math.abs(ux),.001),(h/2+14)/Math.max(Math.abs(uy),.001));
    const leave=root?180:edge(parent.w,88),enter=edge(n.w,88),x=from.x+ux*leave,y=from.y+uy*leave,tx=to.x-ux*enter,ty=to.y-uy*enter,open=(n.club||n.color)?betaNodeState(n.id).unlocked:!n.later&&(nodeRank(n.parent,p)>0||nodeRank(n.id,p)>0);
    const path=n.color?`M${parent.x+parent.w+12} ${parent.y+44} H2370 V${n.y-28} H${n.x+n.w/2} V${n.y-12}`:`M${x.toFixed(1)} ${y.toFixed(1)} Q${((x+tx)/2-uy*18).toFixed(1)} ${((y+ty)/2+ux*18).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}`;
-   parts.push(`<path data-from="${n.parent}" data-to="${n.id}" d="${path}" fill="none" stroke="${open?'#557045':'#9b9587'}" stroke-width="${open?3:2}" ${open?'':'stroke-dasharray="7 7"'} marker-end="url(#betaArrow)"/>`);
+   parts.push(`<path data-from="${n.parent}" data-to="${n.id}" d="${path}" fill="none" stroke="${open?'#53594b':'#9b9587'}" stroke-width="${open?5:3}" ${open?'':'stroke-dasharray="7 7"'} marker-end="url(#betaArrow)"/>`);
   }
   $('betaTreePaths').innerHTML=parts.join('');
  }
@@ -181,7 +181,7 @@ DoodleDefender.systems.betaScraps=function(game){
   $('betaTreeViewport').scrollLeft=0;$('betaTreeViewport').scrollTop=0;
   $('betaTreeBoard').style.transform='translate('+view.x+'px,'+view.y+'px) scale('+view.scale+')';positionNote();game.api.updateStevieGuides?.();
  }
- function fitBetaTree(){foldBetaNote();const b=bounds();view.scale=Math.min(1,Math.max(.12,Math.min((b.w-12)/width,(b.h-12)/height)));view.x=(b.w-width*view.scale)/2;view.y=(b.h-height*view.scale)/2;applyView();}
+ function fitBetaTree(){foldBetaNote();const b=bounds();view.scale=Math.min(1,Math.max(.12,Math.min((b.w-32)/width,(b.h-96)/height)));view.x=(b.w-width*view.scale)/2;view.y=(b.h-height*view.scale)/2;applyView();}
  function zoomBetaTree(factor,point=null){const b=bounds(),anchor=point||{x:b.w/2,y:b.h/2},old=view.scale;view.scale=Math.min(2.5,Math.max(.12,old*factor));view.x=anchor.x-(anchor.x-view.x)*view.scale/old;view.y=anchor.y-(anchor.y-view.y)*view.scale/old;applyView();}
  function centerAt(n){const b=bounds();view.scale=Math.min(1,Math.max(.6,(b.w-32)/(n.w+30)));view.x=b.w/2-(n.x+n.w/2)*view.scale;view.y=(noteOpen?b.h*.3:b.h/2)-(n.y+24)*view.scale;applyView();}
  function betaViewSnapshot(){return {...view};}
