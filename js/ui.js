@@ -231,7 +231,7 @@ function openInfo(kind){
   const cards=game.dom.$(kind+'Overlay').querySelector?.('.build-box');
   if(cards)cards.scrollTop=0;
   if(kind==='monsterIntro')game.dom.$('monsterIntroCards').scrollTop=0;
-  game.api.prepareDesktopPages?.(kind);game.api.syncScrapTutorial();
+  game.api.prepareDesktopPages?.(kind);if(kind==='options')game.api.resetSettingsBook?.();game.api.syncScrapTutorial();
   game.api.updateStevieGuides?.();
 }
 function closeInfo(back=true){
@@ -262,6 +262,7 @@ function handleInfoKey(e){
     return;
   }
   if(activeInfo==='betaScraps'&&game.api.handleBetaTreeKey(e))return;
+  if(activeInfo==='options'&&e.key==='Escape'&&game.api.settingsBookBack?.()){e.preventDefault();return;}
   if(e.key==='Escape'||activeInfo==='pause'&&game.api.controlKey('pause',e)&&!e.repeat){
     e.preventDefault();
     if(activeInfo==='pause'&&!game.dom.$('quitConfirmation').hidden){game.dom.$('cancelQuitBtn').onclick();return}

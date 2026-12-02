@@ -2332,29 +2332,7 @@ html.native-app #startOverlay{background:repeating-linear-gradient(0deg,#f7f1df 
 html.native-app #startOverlay .splash-box{padding:24px 20px}
 html.native-app #startOverlay .splash-box::before{display:none}
 
-/* Settings: colored notebook divider tabs and paper form controls on PC. */
-html.desktop-ui #optionsOverlay .desktop-settings .desktop-settings-nav{gap:9px;padding:6px 14px 6px 2px}
-html.desktop-ui #optionsOverlay .desktop-settings .desktop-settings-nav button{
-  --tab-accent:#4672c4;
-  position:relative;width:100%;text-align:left;padding:8px 12px 8px 14px;
-  background:#f1e8d2;color:#4a565d;border:1.5px solid #b5a687;border-left:5px solid var(--tab-accent);
-  border-radius:4px 10px 8px 4px;box-shadow:1px 2px 0 rgba(114,103,79,.22);
-  font-family:var(--font-hand);font-size:21px;line-height:1.1;
-  transition:transform .12s,background-color .12s,box-shadow .12s;
-}
-html.desktop-ui #optionsOverlay .desktop-settings .desktop-settings-nav button:hover:not([aria-selected=true]){
-  background:#faf3e0;transform:translateX(2px);
-}
-html.desktop-ui #optionsOverlay .desktop-settings .desktop-settings-nav button[aria-selected=true]{
-  background:#fffdf5;color:var(--ink-blue);border-color:var(--tab-accent);border-left-width:6px;
-  box-shadow:2px 3px 0 rgba(88,74,48,.26);transform:translateX(4px);
-}
-#desktopSoundPanelTab{--tab-accent:#4672c4}
-#desktopControlsPanelTab{--tab-accent:#457a50}
-#desktopDisplayPanelTab{--tab-accent:#c48c28}
-#desktopNotebookPanelTab{--tab-accent:#8253b8}
-#desktopSavePanelTab{--tab-accent:#b06548}
-#desktopTestPanelTab{--tab-accent:#667078}
+/* Settings form controls. */
 #optionsOverlay .options-book select{
   background:var(--paper-bright);color:var(--ink-graphite);border:1.5px solid var(--paper-edge);
   border-radius:4px 7px 5px 6px;box-shadow:inset 0 1px 2px rgba(77,65,45,.1);padding:6px 10px;
@@ -2659,3 +2637,124 @@ html #betaScrapsOverlay :is(.beta-tree-node,.beta-branch-title,.beta-map-note):f
 }
 .beta-map-title{padding:4px 14px}
 .beta-map-note:hover{background:#fffaf0}
+
+/* Shared composition covers, pages and paper tabs. */
+.composition-cover{
+  width:min(100%,400px);
+  height:100%;
+  max-height:560px;
+  min-height:0;
+  margin:auto;
+  display:grid;
+  place-items:start center;
+  padding:clamp(22px,7dvh,65px) 20px 20px 36px;
+  border:1px solid #141619;
+  border-radius:6px 22px 20px 5px;
+  background:
+    linear-gradient(90deg,#151719 0 21px,#444447 22px,#101214 25px,transparent 29px),
+    var(--composition-texture,url('assets/art/ui/composition-classic.png')) repeat,
+    #25262a;
+  box-shadow:3px 4px #d6cab3,5px 7px #efe7d1,7px 11px #171a1f,3px 16px 28px #1118;
+}
+.composition-cover span{
+  color:#282d34;background:#f9edd1;border:double 4px #6f6756;border-radius:4px;
+  padding:12px clamp(14px,4vw,46px);
+  font:clamp(25px,5vw,47px)/1.05 'Stevie Pencil',cursive;
+  text-align:center;transform:rotate(-2deg);
+}
+.composition-worn{--composition-texture:url('assets/art/ui/composition-worn.png');border-color:#514a3f;border-bottom-width:4px;background-color:#343136}
+.composition-worn span::after{content:' ☆';color:#655b50;font-size:.63em}
+.composition-cover[hidden],.composition-page[hidden],.composition-page-nav[hidden],
+.desktop-display-fields label[hidden]{display:none!important}
+.composition-tabs{
+  display:flex;flex-direction:column;justify-content:center;align-self:stretch;
+  gap:4px;padding:4px 5px 9px 0;min-width:0;
+}
+html #optionsOverlay .desktop-settings .composition-tabs button,
+html #betaScrapsOverlay .composition-tabs button{
+  --sticky:#f8e39a;
+  background:linear-gradient(113deg,#29190716 0%,transparent 19%,#fff5 74%,#2221),var(--sticky);
+  min-height:44px!important;min-width:0;width:100%;padding:3px 5px!important;
+  border:1px solid #6d5938;border-radius:1px 7px 4px 2px;
+  box-shadow:2px 2px #17141754;
+  color:#2b2c28;font:clamp(15px,2.1vw,22px)/1 'Stevie Pencil',cursive!important;
+  overflow-wrap:anywhere;transform:none;text-align:center;
+}
+html :is(#optionsOverlay .desktop-settings,#betaScrapsOverlay) .composition-tabs button:nth-child(2){--sticky:#fac9a8;border-bottom-right-radius:13px}
+html :is(#optionsOverlay .desktop-settings,#betaScrapsOverlay) .composition-tabs button:nth-child(3){--sticky:#c3def5;transform:rotate(.8deg)}
+html :is(#optionsOverlay .desktop-settings,#betaScrapsOverlay) .composition-tabs button:nth-child(4){--sticky:#cae7c8;border-radius:3px 4px 10px 1px}
+html :is(#optionsOverlay .desktop-settings,#betaScrapsOverlay) .composition-tabs button:nth-child(5){--sticky:#e6d4f2;transform:rotate(-1.1deg)}
+html :is(#optionsOverlay .desktop-settings,#betaScrapsOverlay) .composition-tabs button:nth-child(6){--sticky:#ffcbd2;border-radius:1px 10px 3px 4px}
+html :is(#optionsOverlay .desktop-settings,#betaScrapsOverlay) .composition-tabs button:nth-child(7){--sticky:#e1ebad}
+html :is(#optionsOverlay .desktop-settings,#betaScrapsOverlay) .composition-tabs button[aria-selected=true]{
+  transform:translateX(-5px);
+  border-inline-start:5px solid #403727;font-weight:bold!important;
+  text-decoration:underline;text-underline-offset:3px;
+}
+html :is(#optionsOverlay .desktop-settings,#betaScrapsOverlay) .composition-tabs button:focus-visible{
+  outline:2px dashed #ffffe9;outline-offset:2px;
+}
+html #optionsOverlay .options-book.desktop-settings{
+  display:flex;flex-direction:column;width:min(100%,1040px);max-width:none;
+  height:min(730px,calc(100dvh - 24px));max-height:calc(100dvh - 24px);min-height:0;
+  padding:12px;background:#27282d;border:2px solid #16171a;border-radius:8px;
+  box-shadow:0 10px 28px #08090b9e;filter:none;overflow:hidden;
+}
+html #optionsOverlay .desktop-settings .build-heading{flex:none;background:none;padding:0 0 8px;margin:0;align-items:center}
+html #optionsOverlay .desktop-settings .build-heading h2{color:#fff6da;font-size:26px;margin:0}
+html #optionsOverlay .desktop-settings :is(.settings-whisper,.section-kicker){display:none}
+html #optionsOverlay .desktop-settings .composition-layout{grid-template-columns:minmax(0,1fr) minmax(66px,16%);gap:8px}
+html #optionsOverlay .desktop-settings .composition-tabs{border:0;padding:4px 5px 9px 0;gap:4px}
+html :is(#optionsOverlay .desktop-settings,#betaScrapsOverlay) .composition-tabs button:hover{filter:brightness(1.05)}
+.composition-settings-page{display:flex;flex-direction:column;min-height:0;min-width:0}
+.composition-page{
+  flex:1;min-height:0;overflow:hidden;
+  background:linear-gradient(90deg,transparent 17px,#d69999 17px 18px,transparent 18px),
+    repeating-linear-gradient(#fff9e8 0 25px,#b7cad9 26px,#fff9e8 27px);
+  border-radius:3px 9px 9px 3px;padding:8px 10px 6px 21px;
+}
+html #optionsOverlay .desktop-settings .option-section{
+  background:none;border:0;box-shadow:none;filter:none;transform:none;margin:0 0 8px;padding:8px;
+}
+html #optionsOverlay .desktop-settings .option-section::before,
+html #optionsOverlay .desktop-settings .option-section::after,
+html #optionsOverlay .desktop-settings .settings-margin-note{display:none}
+.composition-page-nav{display:flex;justify-content:space-between;background:#f5e8c5;padding:3px 6px;flex:none}
+.composition-page-nav button{font:17px 'Stevie Pencil',cursive;min-height:36px;padding:4px 8px}
+#desktopRenderSize:empty{display:none}
+#betaScrapsOverlay{grid-template-columns:minmax(0,1fr) minmax(67px,clamp(68px,13vw,155px))}
+#betaBookTabs{grid-column:2;grid-row:1;z-index:4;background:#27282d}
+#betaTreeViewport{grid-column:1;grid-row:1}
+#betaBookCover{position:absolute;inset:68px 0 28px;height:auto;width:calc(100% - 24px)}
+.composition-closed :is(#betaTreeBoard,#betaFit,.beta-map-hint){visibility:hidden}
+.composition-closed #betaTreeTitle{clip-path:inset(50%)}
+@media(max-width:650px){
+  html :is(#optionsOverlay .desktop-settings,#betaScrapsOverlay) .composition-tabs button[data-short]{font-size:0!important}
+  .composition-tabs button[data-short]::after{content:attr(data-short);font:16px 'Stevie Pencil',cursive}
+}
+@media(max-height:380px){
+  #betaBookTabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:center}
+  #betaScrapsOverlay{grid-template-columns:minmax(0,1fr) 140px}
+  .composition-tabs button[data-short]::after{font-size:14px}
+  #betaBookCover{inset:50px 0 18px}
+}
+
+html #optionsOverlay .composition-layout.composition-closed{width:min(100%,560px);align-self:center;grid-template-columns:minmax(0,1fr) minmax(70px,23%);gap:4px}
+.composition-closed .composition-cover{width:100%}
+#betaScrapsOverlay.composition-closed{
+  justify-content:center;
+  grid-template-columns:minmax(0,400px) clamp(71px,19vw,140px);
+  background:#24262a;
+}
+#betaScrapsOverlay.composition-closed #betaBookTabs{background:transparent}
+#betaScrapsOverlay.composition-closed #betaTreeViewport{background:transparent}
+#betaBookCover::before{position:absolute;right:11px;bottom:9px;content:'☆';color:#d3c198;font:23px 'Stevie Pencil',cursive;transform:rotate(-9deg)}
+
+@media(max-height:380px){
+  html #optionsOverlay .desktop-settings .composition-tabs{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:center;
+  }
+  html #optionsOverlay .desktop-settings .composition-layout{
+    grid-template-columns:minmax(0,1fr) minmax(135px,25%);
+  }
+}

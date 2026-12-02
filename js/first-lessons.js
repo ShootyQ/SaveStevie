@@ -89,11 +89,12 @@ DoodleDefender.systems.firstLessons=function(game){
   const data={
    cover:['splashHubBtn','Our scraps are safe!','You earned saved scraps! Tap Notebook and I’ll show you where we turn them into permanent upgrades.'],
    hub:['hubNotebookBtn','Meet my Scrap Tree.','Open Scrap Tree. These upgrades stay with us between adventures—unlike the upgrades we find during a run.'],
+   treeCover:['betaOverviewPageTab','Open the notebook.','Tap Overview to find the Fresh Pencil.'],
    treeOpen:['beta-node-start','Start with a free pencil.','Tap Fresh Pencil to unfold its note. Opening a scrap shows what it does and its price; it never spends your scraps.'],
    treeBuy:['betaBuyNode','This one is on me!','Claim Fresh Pencil for 0 scraps. It opens the first branches without spending any of your saved scraps.'],
    treeDone:['closeBetaScrapsBtn','Follow the pencil lines!','Drag the paper to explore; pinch or scroll to zoom. Buy one rank to open the next connected scrap. Both sides of a fork can be yours! Purchases help future runs. Tap Back when you’re ready.']
   };
-  const [target,title,text]=data[stage];$('scrapCoachTitle').textContent=title;$('scrapCoachText').textContent=text;$('scrapCoachProgress').textContent='Stevie’s scrap trail · '+({cover:1,hub:2,treeOpen:3,treeBuy:4,treeDone:5}[stage])+' of 5';$('scrapCoach').style.display='grid';
+  const [target,title,text]=data[stage];$('scrapCoachTitle').textContent=title;$('scrapCoachText').textContent=text;$('scrapCoachProgress').textContent='Stevie’s scrap trail · '+({cover:1,hub:2,treeCover:3,treeOpen:3,treeBuy:4,treeDone:5}[stage])+' of 5';$('scrapCoach').style.display='grid';
   game.api.revealDesktopTarget?.($(target));
   if(lastScrapTarget!==target){lastScrapTarget=target;$(target).scrollIntoView?.({block:'center',behavior:'instant'});$(target).focus?.({preventScroll:true});}
   updateStevieGuides();
