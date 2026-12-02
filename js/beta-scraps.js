@@ -75,13 +75,29 @@ DoodleDefender.systems.betaScraps=function(game){
  function buyBetaNode(id){
   const state=betaNodeState(id);if(!state?.canBuy)return false;
   const n=nodes.get(id);const bought=n.club?game.api.claimInkClub():n.color?game.api.buyInkColor(n.color.id):id==='start'?game.api.claimBetaPencil():game.api.buyNotebookPerk(state.perk.id);
-  if(bought){selected=id;renderBetaTree();$('betaTreeStatus').textContent=(id==='start'?'Pencil acquired! Choose a branch.':n.color?n.name+' rank '+(state.rank+1)+' saved. Equip this bottle to use its color and bonus next run.':n.club?'Weird Ink Club opened. Choose an ink bottle.':state.perk.name+' is ready for your next run.')+(game.api.notebookSnapshot().storageIssue?' Saving is unavailable; this lasts for this visit.':'');($('betaBuyNode').disabled?$('betaFoldNote'):$('betaBuyNode')).focus?.({preventScroll:true});game.api.syncScrapTutorial();}
+  if(bought){selected=id;if(id==='tool')previewRank=state.rank+1;renderBetaTree();$('betaTreeStatus').textContent=(id==='start'?'Pencil acquired! Choose a branch.':n.color?n.name+' rank '+(state.rank+1)+' saved. Equip this bottle to use its color and bonus next run.':n.club?'Weird Ink Club opened. Choose an ink bottle.':state.perk.name+' is ready for your next run.')+(game.api.notebookSnapshot().storageIssue?' Saving is unavailable; this lasts for this visit.':'');($('betaBuyNode').disabled?$('betaFoldNote'):$('betaBuyNode')).focus?.({preventScroll:true});game.api.syncScrapTutorial();}
   return bought;
  }
- function pencilCollection(rank){
-  const names=['Fresh pencil','Orange crush','Star student','Clickety teal','Green machine','Purple click','Blue scribbler','Love-letter pen','Jade nib','Space ink','Big ideas'];
-  return '<div class="case-unzip" aria-hidden="true"></div><p class="case-owner">property of Stevie (please return!!)</p><div class="case-collection" aria-label="My drawing tool collection">'+names.map((name,i)=>'<figure class="case-tool '+(i<=rank?'earned':i===rank+1?'next-tool':'future-tool')+'">'+game.api.toolIllustration(i,'')+'<figcaption><b>'+name+'</b><small>'+(i<rank?'✓ collected':i===rank?'★ in my hand':i===rank+1?'next treasure · rank '+i:'rank '+i)+'</small></figcaption></figure>').join('')+'</div><p class="case-scribble">good tools. questionable doodles.</p>';
+ const toolNames=['Fresh pencil','Orange crush','Star student','Clickety teal','Green machine','Purple click','Blue scribbler','Love-letter pen','Jade nib','Space ink','Big ideas'];
+ let previewRank=0;
+ $('caseRank').innerHTML=toolNames.map((name,rank)=>`<option value="${rank}">${rank} · ${name}</option>`).join('');
+ function renderToolPreview(state){
+  $('caseRank').value=String(previewRank);
+  $('casePrev').disabled=previewRank===0;
+  $('caseNext').disabled=previewRank===state.max;
+  $('caseToolArt').innerHTML=game.api.toolIllustration(previewRank);
+  $('caseToolStatus').textContent=previewRank===state.rank?'Current tool':previewRank<state.rank?'Collected':previewRank===state.rank+1?'Next upgrade':'Locked until rank '+previewRank;
+  $('caseToolEffect').textContent=state.perk.effect(previewRank);
  }
+ function browseTool(rank){
+  if(!noteOpen||selected!=='tool')return;
+  previewRank=game.api.clamp(rank,0,toolNames.length-1);
+  renderToolPreview(betaNodeState('tool'));
+  positionNote();
+ }
+ $('casePrev').onclick=()=>{browseTool(previewRank-1);if($('casePrev').disabled)$('caseRank').focus?.();};
+ $('caseNext').onclick=()=>{browseTool(previewRank+1);if($('caseNext').disabled)$('caseRank').focus?.();};
+ $('caseRank').onchange=()=>browseTool(Number($('caseRank').value));
  function renderDetails(){
   const n=nodes.get(selected),s=betaNodeState(selected),p=game.api.notebookSnapshot();
   $('betaNodeTitle').textContent=n.name;$('betaNodeTier').textContent=n.id==='start'?'START HERE · FREE':n.later?'STEVIE’S FUTURE HOMEWORK':(branches.find(b=>b.id===n.branch)?.title||'Pencil Case')+' · Rank '+s.rank+' / '+(n.color?'∞':s.max);
@@ -90,16 +106,23 @@ DoodleDefender.systems.betaScraps=function(game){
   const children=definitions.filter(d=>d.parent===n.id&&!d.later),childNames=children.map(d=>d.name).join(' and ');
   $('betaNodeRequirement').textContent=s.reason||(children.length&&s.rank===0?'One rank opens '+childNames+'. ':'')+'Next: '+(n.color?'rank '+(s.rank+1)+' · +'+(s.rank+1)+'%':s.perk?s.perk.effect(s.rank+1):'Open the branches');
   $('betaNodeNote').classList?.toggle('pencil-case-note',n.id==='tool');
-  $('betaNodeArt').innerHTML=n.color?'<div class="ink-bottle" style="--bottle:'+n.color.hex+'" aria-hidden="true"><span>INK</span></div>':n.id==='tool'?pencilCollection(p.levels.tool):'';
+  $('betaNodeArt').innerHTML=n.color?'<div class="ink-bottle" style="--bottle:'+n.color.hex+'" aria-hidden="true"><span>INK</span></div>':'';
+  $('pencilCaseBrowser').hidden=n.id!=='tool';
+  if(n.id==='tool')renderToolPreview(s);
   const equip=$('betaEquipInk');equip.hidden=!n.color;equip.disabled=!s.unlocked||s.rank===0||!game.api.canSpendScraps();equip.textContent=p.inkColor===n.color?.id?'✓ Selected · put this bottle back':'Choose this color · one slot';equip.onclick=()=>game.api.selectInkColor(p.inkColor===n.color.id?null:n.color.id);
   $('betaNodeNote').classList?.toggle('ink-color-note',!!n.color);
-  for(const element of $('betaNodeArt').querySelectorAll?.('.case-owner,.case-scribble,.case-tool b')||[])handwrite(element);
   const button=$('betaBuyNode');button.disabled=!s.canBuy;button.textContent=n.link?'View Pencil Case →':s.reason||('Spend '+s.price+' scraps → '+(n.club?'open the club':n.id==='start'?'grab my pencil':'rank '+(s.rank+1)));
+  if(n.id==='tool'&&s.canBuy)button.textContent='Upgrade to '+toolNames[s.rank+1]+' · '+s.price+' scraps';
   if(n.link){button.disabled=false;button.onclick=()=>selectBetaNode(n.link,true);}else button.onclick=()=>buyBetaNode(selected);
  }
  function positionNote(){
   if(!noteOpen)return;
   const n=nodes.get(selected),b=bounds(),note=$('betaNodeNote'),r=note.getBoundingClientRect(),w=r.width||Math.min(360,b.w-24),h=r.height||350;
+  if(selected==='tool'){
+   note.style.left=Math.max(12,(b.w-w)/2)+'px';
+   note.style.top=Math.max(8,(b.h-h)/2)+'px';
+   return;
+  }
   const x=view.x+(n.x+n.w/2)*view.scale,y=view.y+n.y*view.scale;
   note.style.left=Math.max(12,Math.min(b.w-w-12,x-w/2))+'px';
   const below=y+88*view.scale+16,above=y-h-20;
@@ -107,7 +130,7 @@ DoodleDefender.systems.betaScraps=function(game){
  }
  function foldBetaNote(){noteOpen=false;$('betaNodeNote').hidden=true;for(const n of definitions)$('beta-node-'+n.id)?.setAttribute?.('aria-pressed','false');game.api.syncScrapTutorial();}
  function selectBetaNode(id,center=true){
-  if(!nodes.has(id))return;selected=id;noteOpen=true;$('betaNodeNote').hidden=false;
+  if(!nodes.has(id))return;selected=id;if(id==='tool')previewRank=betaNodeState(id).rank;noteOpen=true;$('betaNodeNote').hidden=false;
   for(const n of definitions)$('beta-node-'+n.id)?.setAttribute?.('aria-pressed',String(n.id===selected));
   renderDetails();$('betaTreeStatus').textContent='';if(center)centerAt(nodes.get(id));positionNote();game.api.syncScrapTutorial();
  }

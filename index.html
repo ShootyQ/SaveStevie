@@ -433,7 +433,20 @@
   <button id="betaFit" class="beta-map-note beta-map-fit">see whole page ↗</button>
  </div>
   <section id="betaNodeNote" class="beta-node-note" aria-labelledby="betaNodeTitle" hidden>
-   <span id="betaNodeTier" class="beta-note-kicker"></span><h3 id="betaNodeTitle"></h3><div id="betaNodeArt"></div><p id="betaNodeDescription"></p><p id="betaNodeEffect"></p><p id="betaNodeRequirement"></p><button id="betaBuyNode" class="beta-paper-action"></button><button id="betaEquipInk" class="beta-paper-action" hidden></button><p id="betaTreeStatus" role="status" aria-live="polite"></p><button id="betaFoldNote" class="beta-fold-note">fold this back ↶</button>
+   <span id="betaNodeTier" class="beta-note-kicker"></span><h3 id="betaNodeTitle"></h3><div id="betaNodeArt"></div>
+   <div id="pencilCaseBrowser" hidden>
+    <div class="case-navigation">
+     <button type="button" id="casePrev" aria-label="Previous tool">←</button>
+     <select id="caseRank" aria-label="Browse drawing tools"></select>
+     <button type="button" id="caseNext" aria-label="Next tool">→</button>
+    </div>
+    <div class="case-collection">
+     <div id="caseToolArt"></div>
+     <div class="case-tool-details" aria-live="polite">
+      <p id="caseToolStatus"></p><p id="caseToolEffect"></p>
+     </div>
+    </div>
+   </div><p id="betaNodeDescription"></p><p id="betaNodeEffect"></p><p id="betaNodeRequirement"></p><button id="betaBuyNode" class="beta-paper-action"></button><button id="betaEquipInk" class="beta-paper-action" hidden></button><p id="betaTreeStatus" role="status" aria-live="polite"></p><button id="betaFoldNote" class="beta-fold-note">fold this back ↶</button>
   </section>
 </div>
 <div class="overlay build-overlay" id="compendiumOverlay" style="display:none" role="dialog" aria-modal="true" aria-labelledby="compendiumTitle">
@@ -464,7 +477,7 @@
     <p>Recent updates, newest first. Your run pauses while this screen is open.</p>
     <!-- CHANGELOG: prepend a new article for each future player-facing update. Keep older entries. -->
     <div id="changelogEntries" class="build-upgrades">
-      <article class="build-entry"><h3>Alpha 0.1.169 · A torn page and a clean start</h3><p>The main menu sits on a torn notebook page with a pencil underline for keyboard focus. The ShootyQ Labs intro appears first, with a simple Skip intro control.</p></article>
+      <article class="build-entry"><h3>Alpha 0.1.169 · A torn page and a clean start</h3><p>The main menu sits on a torn notebook page with a pencil underline for keyboard focus. The ShootyQ Labs intro appears first, with a simple Skip intro control. The Pencil Case lets you browse every tool and preview its wall health and effect slots on one screen.</p></article>
       <article class="build-entry"><h3>Alpha 0.1.168 · Tactile PC polish, paper audio &amp; sharper menus</h3><p>Menus and buttons now use custom hand-drawn desktop cursors, subtle paper-and-pencil UI foley (obeying sound effects volume), and snappy paper-settle transitions. Settings replaces browser sliders, dropdowns, checkboxes and keybind strips with hand-drawn paper controls and keycaps, and expandable sections use pencil +/- badges instead of browser disclosure triangles. On PC, Upgrade choices show your live pencil socket status, card blurbs and an R reroll shortcut; What’s new scrolls smoothly on one page; and Run Results rest on Stevie’s rescued sheet with his signature and Enter/Space continue support.</p></article>
       <article class="build-entry"><h3>Alpha 0.1.167 · Notebook cover, sticky tabs &amp; unified pages</h3><p>The main menu now opens as Stevie’s ruled composition notebook on the classroom desk, with a pinned progress note showing your best wave and saved scraps for returning players. PC Settings uses color-coded notebook divider tabs and paper-styled controls, and Stats, What’s new, Back up &amp; restore, Report a problem and Quit dialogs all share the same rescued-paper notebook look.</p></article>
       <article class="build-entry"><h3>Alpha 0.1.166 · Studio hello, compact intros &amp; cleaner desk feel</h3><p>A brief ShootyQ Labs logo intro now welcomes you before the menu (click, tap or press a key to skip; reduced-motion bypasses it). Monster introductions use a compact notebook panel on PC, and leaving the window only shows Saved your place during active gameplay. Game text no longer highlights when dragged, and artwork stays on the page instead of creating browser drag previews while text fields and backups stay selectable.</p></article>

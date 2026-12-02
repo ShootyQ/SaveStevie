@@ -1374,18 +1374,40 @@ html.native-app #bossOvertime{top:8px}
 #beta-node-tool::after{display:none}#beta-node-tool strong{position:relative;font-size:29px;color:#354f43}
 #beta-node-tool > span{position:relative;font-size:19px;color:#4e5947}
 .case-node-preview{position:absolute;left:5px;top:-53px;width:145px;transform:rotate(-12deg);z-index:-1;pointer-events:none}.case-node-preview .instrument-hero{width:100%;margin:0}
-.beta-node-note.pencil-case-note{width:min(600px,calc(100% - 24px));background-image:url('assets/art/ui/beta-unfolded-note.svg');padding:27px 25px 18px}
-.pencil-case-note #betaNodeArt{display:block}.pencil-case-note h3{margin-bottom:2px}.case-owner{color:#69694d;transform:rotate(-2deg);font-size:17px!important;margin:4px 0 12px!important}
-.case-unzip{height:24px;background:repeating-linear-gradient(90deg,#ddc995 0 3px,#424d39 3px 5px);border:7px solid #74836a;border-radius:45% 4px 35% 4px;box-shadow:0 3px 0 #40543d;transform:rotate(1deg);position:relative;margin:12px 0 8px}
-.case-unzip::after{content:'';position:absolute;right:-4px;top:-9px;width:12px;height:30px;border:3px solid #514b39;background:#d6bf86;border-radius:4px;transform:rotate(15deg)}
-.case-collection{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px 12px;padding:16px 13px 18px;background:#899779 url('assets/art/ui/pencil-case.svg') center/cover;border:3px solid #4b5a43;border-radius:4% 2% 6% 3%;box-shadow:inset 0 0 0 4px #d2c69c;position:relative}
-.case-tool{margin:0;min-width:0;padding:4px 5px 6px;position:relative;background:#f4ebd4;clip-path:polygon(1% 2%,98% 0,100% 96%,2% 100%);transform:rotate(-2deg)}
-.case-tool:nth-child(even){transform:rotate(2deg)}#betaNodeArt .case-tool .instrument-hero{width:100%;max-width:none;margin:-6px 0 -12px}.case-tool figcaption{text-align:center;line-height:1.05;color:#444c3e;font-size:17px}.case-tool b{font-weight:400;display:block}.case-tool small{display:block;font-size:13px;margin-top:4px;color:#687041}
-.case-tool.future-tool{background:#d5d6bd}.case-tool.future-tool .instrument-hero{opacity:.35;filter:grayscale(1)}.case-tool.next-tool{background:#fff0bd}.case-tool.next-tool small{color:#8b5527}.case-tool.earned small{color:#396741}.case-scribble{font-size:16px!important;text-align:right;color:#756552;transform:rotate(-2deg);margin:7px 0!important}
-.pencil-case-note .case-collection{animation:case-unfold .25s ease-out}.pencil-case-note #betaBuyNode{background:#ecedce;clip-path:polygon(1% 3%,98% 0,100% 95%,2% 100%);color:#365431}
-@keyframes case-unfold{from{opacity:.2;transform:translateY(-8px) rotate(-2deg)}to{opacity:1;transform:none}}
-@media(max-width:600px){.beta-node-note.pencil-case-note{padding:25px 19px 16px}.case-collection{gap:7px;padding:12px 8px}.case-tool{padding:3px 3px 6px}.case-tool figcaption{font-size:15px}.case-tool small{font-size:12px}.pencil-case-note #betaNodeDescription{font-size:17px}}
-@media(prefers-reduced-motion:reduce){.pencil-case-note .case-collection{animation:none}}
+/* Browse the Pencil Case one illustrated tool at a time. */
+.beta-node-note.pencil-case-note{
+  width:min(470px,calc(100% - 24px));
+  max-height:calc(100% - 16px);
+  overflow:clip;
+  padding:22px 22px 15px;
+}
+.pencil-case-note :is(.notebook-scroll-controls,#betaNodeArt,#betaNodeDescription,#betaNodeEffect,#betaNodeRequirement){display:none}
+.case-navigation{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;margin:6px 0}
+.case-navigation :is(button,select){min-width:0;min-height:40px;padding:3px 6px;color:#344b36;background:#fff8e6;border:1px solid #84765a;border-radius:5px;font:18px 'Stevie Pencil',cursive}
+.case-navigation button:disabled{opacity:.45}
+.case-collection{
+  display:flex;align-items:center;gap:8px;
+  padding:5px 10px;background:#f7eed8;
+  border:2px dashed #81906c;border-radius:5px 8px 5px 9px;
+}
+#caseToolArt{flex:0 0 min(42%,190px,30dvh);min-width:0}
+#caseToolArt .instrument-hero{width:100%;margin:0}
+#caseToolArt .tool-socket{height:22%}
+#caseToolArt .socket-plus{font-size:clamp(9px,2vw,15px)}
+.case-tool-details{min-width:0}
+.case-tool-details p{margin:2px 0;font-size:17px}
+#caseToolStatus{color:#486937;font-weight:bold}
+.pencil-case-note #betaBuyNode{min-height:40px;margin-top:8px}
+.pencil-case-note #betaTreeStatus{margin:4px 0;font-size:14px}
+.pencil-case-note #betaTreeStatus:empty{display:none}
+.pencil-case-note #betaFoldNote{margin-top:4px}
+@media(max-height:430px){
+  .beta-node-note.pencil-case-note{padding:14px 16px 9px}
+  .pencil-case-note h3{font-size:25px;margin:3px 0}
+  .case-navigation{margin:4px 0}
+  .case-tool-details p{font-size:15px}
+}
+
 
 #desktopDisplaySection[hidden]{display:none!important}
 .desktop-display-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}

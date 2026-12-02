@@ -24,7 +24,7 @@ const root=path.resolve(process.argv[2]||path.join(__dirname,'..'));
  await page.evaluate(()=>testGame.api.selectBetaNode('inkLater'));
  assert.equal(await page.locator('#betaBuyNode').isDisabled(),true);
  assert.match(await page.locator('#beta-node-inkLater .beta-node-action').textContent(),/Inspect/);
- await page.evaluate(()=>testGame.api.selectBetaNode('tool'));
+ await page.evaluate(()=>testGame.api.selectBetaNode('health'));
  const note=page.locator('#betaNodeNote');assert.equal(await note.evaluate(e=>getComputedStyle(e).scrollbarWidth),'none');
  await note.evaluate(e=>{const extra=document.createElement('p');extra.style.height='1200px';extra.textContent='Long upgrade note';e.appendChild(extra);});
  await page.getByRole('button',{name:'Scroll upgrade note down',exact:true}).click();assert(await note.evaluate(e=>e.scrollTop>0));
