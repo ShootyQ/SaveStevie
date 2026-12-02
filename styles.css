@@ -2725,6 +2725,7 @@ html #optionsOverlay .desktop-settings .settings-margin-note{display:none}
 #betaScrapsOverlay{grid-template-columns:minmax(0,1fr) minmax(67px,clamp(68px,13vw,155px))}
 #betaBookTabs{grid-column:2;grid-row:1;z-index:4;background:#27282d}
 #betaTreeViewport{grid-column:1;grid-row:1}
+#betaNodeNote{grid-column:1/2;grid-row:1/2}
 #betaBookCover{position:absolute;inset:68px 0 28px;height:auto;width:calc(100% - 24px)}
 .composition-closed :is(#betaTreeBoard,#betaFit,.beta-map-hint){visibility:hidden}
 .composition-closed #betaTreeTitle{clip-path:inset(50%)}
