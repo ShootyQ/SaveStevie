@@ -2422,6 +2422,173 @@ html.desktop-ui #optionsOverlay .desktop-control-map dd{
   html.desktop-ui #optionsOverlay .desktop-settings .desktop-settings-nav button[aria-selected=true]{transform:none}
 }
 
+/* Phase 5: PC-native cursor, paper widgets, balanced 1080p cards, +/- disclosures, Run Results & paper motion. */
+html.desktop-ui body{cursor:url('assets/art/ui/cursors/pointer.svg') 5 3,default}
+html.desktop-ui :is(button:not(:disabled),a,summary,select,input[type=checkbox],input[type=range],.ucard,.scard,.discovery-choice,.beta-tree-node,.beta-branch-title){
+  cursor:url('assets/art/ui/cursors/hand.svg') 4 3,pointer;
+}
+html.desktop-ui .beta-tree-viewport{cursor:grab}
+html.desktop-ui .beta-tree-viewport:active{cursor:grabbing}
+
+/* Replace raw OS selects, range sliders, checkboxes, and stretched keybind buttons. */
+select{
+  appearance:none;-webkit-appearance:none;
+  background-color:var(--paper-bright)!important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' viewBox='0 0 16 10'%3E%3Cpath d='M2 2.5 8 8l6-5.5' fill='none' stroke='%23315d8c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;
+  background-repeat:no-repeat!important;background-position:right 10px center!important;background-size:14px 9px!important;
+  padding-right:30px!important;border:1.5px solid var(--paper-edge)!important;
+  border-radius:4px 8px 5px 6px!important;color:var(--ink-graphite)!important;
+  box-shadow:1px 2px 0 rgba(88,74,48,.14);
+}
+input[type=checkbox]{
+  appearance:none;-webkit-appearance:none;display:inline-grid;place-content:center;
+  width:22px;height:22px;margin:0;border:2px solid #6e634e;border-radius:4px 6px 4px 5px;
+  background:var(--paper-bright);box-shadow:1px 2px 0 rgba(88,74,48,.18);
+}
+input[type=checkbox]::before{
+  content:'';width:13px;height:10px;transform:scale(0);transition:transform .1s ease-out;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 13'%3E%3Cpath d='M2 6.8 6 10.8 14 2.2' fill='none' stroke='%232b5735' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+input[type=checkbox]:checked{background:#e7f2dc;border-color:#497044}
+input[type=checkbox]:checked::before{transform:scale(1)}
+
+input[type=range]{
+  appearance:none;-webkit-appearance:none;width:100%;background:transparent;
+}
+input[type=range]::-webkit-slider-runnable-track{
+  height:11px;border:1.5px solid #8a7c62;border-radius:4px 7px 5px 6px;
+  background:repeating-linear-gradient(-45deg,rgba(49,93,140,.13) 0 4px,transparent 4px 8px),#ebe2cc;
+  box-shadow:inset 0 1px 2px rgba(55,45,30,.15);
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:22px;height:22px;margin-top:-7px;
+  border:2px solid #3c342b;border-radius:48% 52% 46% 54%;
+  background:radial-gradient(circle at 35% 35%,#f9d978,#e3b13c);
+  box-shadow:1px 2px 0 rgba(56,46,31,.32);
+}
+input[type=range]::-moz-range-track{
+  height:11px;border:1.5px solid #8a7c62;border-radius:4px 7px 5px 6px;
+  background:repeating-linear-gradient(-45deg,rgba(49,93,140,.13) 0 4px,transparent 4px 8px),#ebe2cc;
+}
+input[type=range]::-moz-range-thumb{
+  width:20px;height:20px;border:2px solid #3c342b;border-radius:48% 52% 46% 54%;
+  background:#eab947;box-shadow:1px 2px 0 rgba(56,46,31,.32);
+}
+
+/* Settings action buttons & tactile keycap binding tiles (no stretched menu-scrap ribbons). */
+html.desktop-ui #optionsOverlay .desktop-settings .option-section button::before,
+html.desktop-ui #optionsOverlay .desktop-settings .options-links button::before,
+html.desktop-ui #optionsOverlay .desktop-settings .build-heading>button::before{display:none!important}
+html.desktop-ui #optionsOverlay .desktop-settings .option-section button,
+html.desktop-ui #optionsOverlay .desktop-settings .options-links button,
+html.desktop-ui #optionsOverlay .desktop-settings .build-heading>button{
+  background:var(--paper-warm);color:var(--ink-blue);border:1.5px solid var(--paper-edge);
+  border-radius:var(--paper-radius-sm);box-shadow:1px 3px 0 rgba(114,103,79,.26);
+  padding:6px 14px!important;
+}
+html.desktop-ui #optionsOverlay .desktop-settings #desktopApplyDisplay,
+html.desktop-ui #optionsOverlay .desktop-settings #startTestBtn{
+  background:#e4f0d8;color:var(--ink-green);border-color:#597654;
+}
+html.desktop-ui #optionsOverlay .desktop-settings #resetNotebookBtn,
+html.desktop-ui #optionsOverlay .desktop-settings #settingsQuitBtn{
+  background:#fae7e3;color:var(--ink-red);border:1.5px dashed #b2645b;
+}
+html.desktop-ui #optionsOverlay .desktop-settings .binding-grid button{
+  background:var(--paper-bright)!important;color:var(--ink-graphite)!important;
+  border:1.5px solid #96876b!important;border-bottom-width:3.5px!important;
+  border-radius:5px 7px 5px 6px!important;box-shadow:0 2px 0 rgba(77,65,45,.18)!important;
+  font-family:var(--font-body)!important;font-size:14px!important;font-weight:800!important;
+  text-align:center;
+}
+html.desktop-ui #optionsOverlay .desktop-settings .binding-grid button:hover{
+  background:#fff8df!important;border-color:var(--ink-blue)!important;color:var(--ink-blue)!important;
+}
+
+/* Replace native browser <details><summary> disclosure triangles with pencil +/- badges. */
+details>summary{list-style:none;display:flex;align-items:center;gap:8px;user-select:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{
+  content:'+';display:inline-grid;place-items:center;flex:0 0 20px;width:20px;height:20px;
+  border:1.5px solid #948569;border-radius:4px 6px 4px 5px;background:var(--paper-warm);
+  color:var(--ink-blue);font:800 14px/1 var(--font-body);box-shadow:1px 1px 0 rgba(88,74,48,.18);
+}
+details[open]>summary::before{content:'−';background:#e4f0d8;border-color:#597654;color:var(--ink-green)}
+
+/* Desktop Upgrade Workbench: balanced card proportions, card blurbs, and live socket strip. */
+.card-blurb{display:none}
+.desktop-reward-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.desktop-socket-chip{
+  padding:5px 11px;background:#fff6dc;border:1.5px dashed #ad9763;border-radius:4px 8px 5px 7px;
+  font-family:var(--font-hand);font-size:18px;line-height:1.1;color:#4a5844;
+  box-shadow:1px 2px 0 rgba(88,74,48,.16);
+}
+html.desktop-ui #upgradeOverlay #inspectToolBtn{font-size:19px;min-height:38px;padding:6px 14px}
+html.desktop-ui #upgradeOverlay #rerollBtn{font-size:21px;min-height:42px;padding:7px 16px;display:inline-flex;align-items:center;gap:8px}
+html.desktop-ui .desktop-rewards #cards{
+  align-content:center;grid-auto-rows:minmax(250px,340px);gap:14px;
+}
+html.desktop-ui .desktop-rewards #cards .ucard{
+  justify-content:flex-start;padding:22px 14px 16px;gap:8px;
+}
+html.desktop-ui .desktop-rewards #cards .upgrade-illustration{--illustration-size:88px!important;margin-bottom:2px}
+html.desktop-ui .desktop-rewards #cards .ucard h3{font-size:24px;margin:2px 0 0}
+html.desktop-ui .desktop-rewards #cards .card-blurb{
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+  margin:2px 0 0;font-family:var(--font-body);font-size:12.5px;line-height:1.38;color:#4f5b61;text-align:center;
+}
+html.desktop-ui .desktop-rewards #cards .card-level{
+  margin-top:auto;padding:3px 9px;background:rgba(244,238,220,.85);border-radius:3px 6px 4px 5px;
+  font-weight:800;color:#4a564c;
+}
+@media(max-height:720px){
+  html.desktop-ui .desktop-rewards #cards{grid-auto-rows:minmax(0,1fr)}
+  html.desktop-ui .desktop-rewards #cards .card-blurb{-webkit-line-clamp:2;font-size:11px}
+  .desktop-socket-chip{font-size:15px;padding:4px 8px}
+}
+
+/* Scrollable What's new (no 74-page split) & aligned Monster Intro button. */
+#changelogOverlay .changelog-book{
+  display:flex;flex-direction:column;width:min(920px,95vw);
+  height:min(760px,calc(100dvh - 32px));max-height:calc(100dvh - 32px);overflow:hidden;
+}
+#changelogOverlay .changelog-book>p{flex-shrink:0;margin:0 0 10px;text-align:left}
+#changelogOverlay #changelogEntries{
+  flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 4px 8px;align-content:start;
+}
+#monsterIntroOverlay #continueMonsterIntroBtn{
+  background:#e4f0d8;color:var(--ink-green);border:1.5px solid #597654;
+  border-radius:var(--paper-radius);box-shadow:2px 3px 0 rgba(70,92,66,.32);
+  font-family:var(--font-hand);font-size:24px;
+}
+
+/* Run Results (Game Over / Victory): rescued paper spread + Stevie's signature on 1080p+. */
+#gameOverOverlay .run-results,#victoryOverlay .run-results{
+  height:auto;max-height:min(780px,calc(100% - 12px));
+  background:#f6f0df url('assets/art/ui/recess-sheet.svg') center/100% 100% no-repeat;
+  border:0;border-radius:8px 16px 10px 14px;
+  box-shadow:5px 8px 0 rgba(48,39,25,.28),0 18px 48px rgba(0,0,0,.36);
+}
+@media(min-width:601px) and (min-height:760px){
+  .run-results .stevie-note{padding:12px 14px;transform:rotate(-.6deg)}
+  .run-results .stevie-note .note-label,.run-results .note-signature{display:block}
+  .run-results .stevie-note>img{width:54px;height:58px}
+}
+
+/* Snappy 140ms paper-settle entrance on modal sheets (never slows fast PC play). */
+@keyframes notebookSheetIn{
+  from{opacity:0;transform:translateY(7px) scale(.985)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+.overlay:not(#startOverlay)>.cardbox,#focusResumeOverlay>.focus-resume-note{
+  animation:notebookSheetIn .14s cubic-bezier(.2,.85,.3,1);
+}
+@media(prefers-reduced-motion:reduce){
+  .overlay:not(#startOverlay)>.cardbox,#focusResumeOverlay>.focus-resume-note{animation:none}
+  input[type=checkbox]::before{transition:none}
+}
+
+
 
 
 

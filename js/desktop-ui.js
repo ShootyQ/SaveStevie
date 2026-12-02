@@ -22,7 +22,7 @@ DoodleDefender.systems.desktopUi=function(game){
   // Keep the touch preferences in the phone layout; desktop gets its actual controls.
   for(const id of ['eraserToggle','eraserLeft','eraserSize'])game.dom.$(id).closest('label').classList.add('desktop-touch-option');
   const controls=items[1].nodes[0],map=document.createElement('dl');map.className='desktop-control-map';
-  for(const [action,key] of [['Inspect build','B'],['Rewards','1–4 inspect · Enter confirm'],['Menus','Esc back · Tab focus'],['Fullscreen','F11']]){const term=document.createElement('dt'),value=document.createElement('dd');term.textContent=action;value.textContent=key;map.append(term,value);}controls.insertBefore(map,controls.querySelector('.desktop-bindings'));
+  for(const [action,key] of [['Inspect build','B'],['Rewards','1–4 inspect · Enter confirm · R reroll'],['Menus','Esc back · Tab focus'],['Fullscreen','F11']]){const term=document.createElement('dt'),value=document.createElement('dd');term.textContent=action;value.textContent=key;map.append(term,value);}controls.insertBefore(map,controls.querySelector('.desktop-bindings'));
   // Separate encounter setup from the starting build, with shared Start controls.
   const test=game.dom.$('testLabPanel'),testNav=document.createElement('nav');testNav.className='desktop-test-tabs';testNav.setAttribute('aria-label','Test setup');
   const setup=document.createElement('div'),build=document.createElement('div'),extras=document.createElement('div');setup.id='desktopTestEncounter';build.id='desktopTestBuild';extras.id='desktopTestExtras';let inBuild=false;
@@ -36,22 +36,38 @@ DoodleDefender.systems.desktopUi=function(game){
   game.dom.$('startTestBtn').textContent='Start test';game.dom.$('repeatTestBtn').textContent='Repeat last';
   return menu;
  }
+ function syncDesktopSocketChip(){
+  const chip=document.getElementById('desktopRewardSockets');if(!chip)return;
+  const effects=game.api.equippedEffects?.()||[],slots=game.state.tool?.slots||2,toolName=game.state.tool?.name||'Pencil';
+  const names=effects.length?effects.map(e=>game.api.paperLabel(e.name)).join(' + '):'No ink effects yet';
+  chip.textContent=toolName+' · '+effects.length+'/'+slots+' sockets ('+names+')';
+ }
  function prepareDesktopRewards(card){
-  if(card.classList.contains('desktop-rewards')){syncDesktopRewardPanel();return;}
+  if(card.classList.contains('desktop-rewards')){syncDesktopSocketChip();syncDesktopRewardPanel();return;}
   card.classList.add('desktop-rewards');
+  const heading=card.querySelector('.reward-heading'),inspectBtn=game.dom.$('inspectToolBtn');
+  if(heading&&inspectBtn&&!document.getElementById('desktopRewardSockets')){
+   const tools=document.createElement('div');tools.className='desktop-reward-tools';
+   const chip=document.createElement('span');chip.id='desktopRewardSockets';chip.className='desktop-socket-chip';
+   heading.insertBefore(tools,inspectBtn);tools.append(chip,inspectBtn);
+  }
+  const rerollBtn=game.dom.$('rerollBtn');
+  if(rerollBtn&&!rerollBtn.querySelector('kbd')){const k=document.createElement('kbd');k.textContent='R';rerollBtn.append(' ',k);}
   const layout=document.createElement('div');layout.className='desktop-reward-layout';const choices=document.createElement('div');choices.className='desktop-reward-choices';const preview=document.createElement('aside');preview.className='desktop-reward-preview';preview.setAttribute('aria-label','Selected upgrade');
-  const empty=document.createElement('div');empty.id='rewardPreviewEmpty';empty.className='reward-preview-empty';const heading=document.createElement('h3'),note=document.createElement('p');heading.textContent='What will you try?';note.textContent='Click a card or press 1–4 to inspect it. Enter confirms your choice.';empty.append(heading,note);preview.appendChild(empty);
+  const empty=document.createElement('div');empty.id='rewardPreviewEmpty';empty.className='reward-preview-empty';const emptyHeading=document.createElement('h3'),note=document.createElement('p');emptyHeading.textContent='What will you try?';note.textContent='Click a card or press 1–4 to inspect it. Enter confirms, R rerolls.';empty.append(emptyHeading,note);preview.appendChild(empty);
   for(const selector of ['.reward-build','.reward-rules','#devRewardPicker','#cards','#synergyNote']){const node=card.querySelector(selector);if(node)choices.appendChild(node);}
   preview.append(game.dom.$('upgradeDetails'),game.dom.$('effectReplacement'));layout.append(choices,preview);card.insertBefore(layout,card.querySelector('.cardactions'));
-  const hint=document.createElement('p');hint.className='desktop-reward-keys';hint.textContent='1–4 inspect · Enter confirm · Esc clear selection';card.querySelector('.cardactions').appendChild(hint);syncDesktopRewardPanel();
+  const hint=document.createElement('p');hint.className='desktop-reward-keys';hint.textContent='1–4 inspect · Enter confirm · R reroll · Esc clear';card.querySelector('.cardactions').appendChild(hint);syncDesktopSocketChip();syncDesktopRewardPanel();
  }
  function syncDesktopRewardPanel(){const empty=document.getElementById('rewardPreviewEmpty');if(!empty)return;const details=game.dom.$('upgradeDetails'),replacement=game.dom.$('effectReplacement');setHidden(empty,!details.hidden||!replacement.hidden);}
+ const scrollUpdaters=[];
  function prepareDesktopPages(kind){
+  for(const fn of scrollUpdaters)fn();
   if(!enabled||!document.querySelectorAll)return;
   const overlay=kind?game.dom.$(kind+'Overlay'):null;
   for(const card of (overlay||document).querySelectorAll('.cardbox')){
    if(!card.getClientRects().length||card.closest('#betaScrapsOverlay,#wobbleRepairOverlay,#startOverlay'))continue;
-   if(card.closest('#buildOverlay,#discoveriesOverlay,#compendiumOverlay,#whiteBrothersOverlay,#monsterIntroOverlay,#waveOverlay,#specializeOverlay,#desktopQuitOverlay,#pauseOverlay'))continue;
+   if(card.closest('#buildOverlay,#changelogOverlay,#discoveriesOverlay,#compendiumOverlay,#whiteBrothersOverlay,#monsterIntroOverlay,#waveOverlay,#specializeOverlay,#desktopQuitOverlay,#pauseOverlay'))continue;
    if(card.closest('#hubOverlay')){card.classList.add('desktop-hub');continue;}
    if(card.closest('#optionsOverlay')){prepareSettings(card);continue;}
    if(card.closest('#upgradeOverlay')){prepareDesktopRewards(card);continue;}
@@ -115,7 +131,7 @@ DoodleDefender.systems.desktopUi=function(game){
   window.addEventListener('resize',()=>prepareDesktopPages());
  }
  // Paper arrow tabs supplement wheel, touch and keyboard scrolling.
- if(typeof ResizeObserver==='function')for(const [selector,label] of [['#waveOverlay .wave-summary-body','Wave report'],['#betaNodeNote','Upgrade note']]){
+ if(typeof ResizeObserver==='function')for(const [selector,label] of [['#waveOverlay .wave-summary-body','Wave report'],['#betaNodeNote','Upgrade note'],['#changelogEntries','Update notes']]){
   const page=document.querySelector(selector);if(!page)continue;
   page.tabIndex=0;page.setAttribute('aria-label',label);
   const controls=document.createElement('div');controls.className='notebook-scroll-controls';
@@ -129,9 +145,10 @@ DoodleDefender.systems.desktopUi=function(game){
    const visible=page.getClientRects().length>0,overflow=page.scrollHeight>page.clientHeight+2;
    const hidden=!visible||!overflow;if(controls.hidden!==hidden)controls.hidden=hidden;buttons[0].disabled=page.scrollTop<=1;buttons[1].disabled=page.scrollTop+page.clientHeight>=page.scrollHeight-2;
   }
+  scrollUpdaters.push(update);
   page.addEventListener('scroll',update,{passive:true});new ResizeObserver(update).observe(page);
   new MutationObserver(update).observe(page,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','open']});
   window.addEventListener('resize',update);update();
  }
- const api={syncDesktopRewardPanel,desktopUiEnabled:()=>enabled,prepareDesktopPages,revealDesktopTarget};Object.assign(game.api,api);return api;
+ const api={syncDesktopRewardPanel,syncDesktopSocketChip,desktopUiEnabled:()=>enabled,prepareDesktopPages,revealDesktopTarget};Object.assign(game.api,api);return api;
 };

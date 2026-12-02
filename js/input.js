@@ -189,7 +189,13 @@ document.querySelectorAll('[data-spec]').forEach(el=>el.onclick=()=>game.api.cho
 window.addEventListener('keydown',e=>{
   if(!game.state.awaitingSpec||game.dom.specializeOverlay.style.display!=='grid'||game.api.infoOpen()||e.repeat||e.ctrlKey||e.altKey||e.metaKey||e.target?.isContentEditable||['INPUT','TEXTAREA','SELECT'].includes(e.target?.tagName))return;
   const spec=({1:'defense',2:'ink',3:'chaos'})[e.key];
-  if(spec){e.preventDefault();game.api.chooseSpecialization(spec);}
+  if(spec){e.preventDefault();game.api.playUiSound?.('confirm');game.api.chooseSpecialization(spec);}
+});
+window.addEventListener('keydown',e=>{
+  if(!game.api.desktopUiEnabled?.()||(e.key!=='Enter'&&e.key!==' ')||e.repeat||e.ctrlKey||e.altKey||e.metaKey||game.api.infoOpen()||e.target?.isContentEditable||['BUTTON','A','SUMMARY','INPUT','TEXTAREA','SELECT'].includes(e.target?.tagName))return;
+  if(game.dom.waveOverlay.style.display==='grid'){e.preventDefault();game.dom.$('continueBtn').click();return;}
+  if(game.dom.gameOverOverlay.style.display==='grid'){e.preventDefault();game.dom.$('deathNewRunBtn').click();return;}
+  if(game.dom.victoryOverlay.style.display==='grid'){e.preventDefault();game.dom.$('endlessBtn').click();return;}
 });
 game.dom.$('clearBtn').onclick=()=>{
   const refund=Math.min(game.state.stats.maxInk*.18,game.state.walls.reduce((a,w)=>a+w.pts.length,0)*.1);
