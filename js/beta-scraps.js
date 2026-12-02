@@ -86,7 +86,10 @@ DoodleDefender.systems.betaScraps=function(game){
   return false;
  }
  if(interactiveBook){
-  game.api.makeCompositionTabs(bookTabs,pages,index=>openBookPage(pages[index].branch));
+  game.api.makeCompositionTabs(bookTabs,pages,index=>{
+   if(index!==0&&game.api.scrapLessonPending()&&!game.api.notebookSnapshot().betaPencilClaimed)return false;
+   openBookPage(pages[index].branch);
+  });
   for(const page of pages)page.button.setAttribute('aria-controls','betaTreeBoard');
  }
  function betaNodeState(id){

@@ -21,7 +21,7 @@ const root=path.resolve(process.argv[2]||path.join(__dirname,'..'));
    assert(await page.locator('#scrapCoachCard').isVisible());
    assert(await page.locator('#scrapCoachCard').evaluate(card=>{const r=card.getBoundingClientRect();return r.x>=0&&r.y>=0&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1&&card.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));}),'coach is on screen and above the tree');
   };
-  const openTree=async()=>{await page.click('#splashHubBtn');await page.click('#hubNotebookBtn');await checkGuide();assert.equal(await page.locator('#betaTreeTitle').textContent(),'Scrap Tree');await page.click('#betaOverviewPageTab');await checkGuide();};
+  const openTree=async()=>{await page.click('#splashHubBtn');await page.click('#hubNotebookBtn');await checkGuide();assert.equal(await page.locator('#betaTreeTitle').textContent(),'Scrap Tree');if(!await page.evaluate(()=>testGame.api.notebookSnapshot().betaPencilClaimed)){await page.locator('#betaOverviewPageTab').press('ArrowDown');assert(await page.locator('#betaBookCover').isVisible());}await page.click('#betaOverviewPageTab');await checkGuide();};
   await checkGuide();await page.reload();await page.waitForFunction(()=>testGame.api.artworkReady(),null,{polling:50});assert(await page.locator('#startBtn').isDisabled());await openTree();
   assert.equal(await page.locator('#notebookOverlay').count(),0);assert.equal(await page.textContent('#betaTreeTitle'),'Overview');
   await page.click('#beta-node-start');await checkGuide();assert.equal(await page.evaluate(()=>testGame.api.notebookSnapshot().scraps),1,'inspection does not spend');
