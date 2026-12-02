@@ -96,9 +96,24 @@ function playChonksStep(e,distance){
  if(total>=18)return playSound('chonksStep');return false;
 }
 function playMonsterWall(e){if(e.waveBoss||game.catalog.enemyDefs[e.type]?.boss||e.type==='eraser'||e.type==='grunt')return false;return playSound('monsterWall')}
+function playUiSound(role='tap'){
+ if(!context||context.state!=='running'||document.hidden||game.api.audioSettings().effectsVolume===0)return false;
+ const spec={open:{file:'paper-crumple',gain:.11,rate:1.18,dur:.22,gap:.08},close:{file:'pencil-lift',gain:.14,rate:1.06,dur:.16,gap:.07},tab:{file:'pencil-lift',gain:.13,rate:1.22,dur:.12,gap:.045},select:{file:'scribble-1',gain:.12,rate:1.15,dur:.14,gap:.045},confirm:{file:'paper-pop-1',gain:.2,rate:1.05,dur:.22,gap:.07},tap:{file:'pencil-drop',gain:.13,rate:1.25,dur:.13,gap:.045}}[role];
+ if(!spec||!buffers.has(spec.file))return false;
+ const now=context.currentTime,key='ui:'+role;
+ if(now-(last[key]??-Infinity)<spec.gap)return false;
+ try{
+  const source=context.createBufferSource(),gain=context.createGain(),buffer=buffers.get(spec.file);
+  source.buffer=buffer;if(source.playbackRate)source.playbackRate.value=spec.rate;
+  const dur=Math.min(spec.dur,buffer.duration),seconds=dur/spec.rate;
+  gain.gain.setValueAtTime(spec.gain,now);gain.gain.setValueAtTime(spec.gain,now+Math.max(0,seconds-.025));gain.gain.linearRampToValueAtTime(0,now+seconds);
+  source.connect(gain);gain.connect(master);source.onended=()=>{source.disconnect?.();gain.disconnect?.();};
+  source.start(0,0,dur);last[key]=now;return true;
+ }catch{return false}
+}
 function resetSoundEffects(){stopSoundEffects();last={};stepDistances=new WeakMap()}
 function soundEffectsSnapshot(){return {supported:!!(window.AudioContext||window.webkitAudioContext),unlocked:context?.state==='running',ready,failed,played,dropped,maxVoices,voices:voices.map(v=>({kind:v.kind,name:v.name})),volume:game.api.audioSettings().effectsVolume}}
 document.addEventListener?.('pointerdown',unlockSoundEffects,{capture:true});document.addEventListener?.('keydown',unlockSoundEffects,{capture:true});
 document.addEventListener?.('visibilitychange',()=>{if(document.hidden){stopSoundEffects();context?.suspend?.()?.catch?.(()=>{})}else if(context)unlockSoundEffects()});
-const api={unlockSoundEffects,playMenuScribble,playSound,playChonksStep,playMonsterWall,sustainSound,stopSoundEffects,applyEffectsVolume,syncSoundEffects,resetSoundEffects,soundEffectsSnapshot};Object.assign(game.api,api);return api;
+const api={unlockSoundEffects,playMenuScribble,playUiSound,playSound,playChonksStep,playMonsterWall,sustainSound,stopSoundEffects,applyEffectsVolume,syncSoundEffects,resetSoundEffects,soundEffectsSnapshot};Object.assign(game.api,api);return api;
 };

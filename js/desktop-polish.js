@@ -4,7 +4,7 @@ DoodleDefender.systems.desktopPolish=function(game){
  function desktop(){return !!game.api.desktopUiEnabled?.()&&!document.documentElement?.classList?.contains('native-app')&&!window.matchMedia?.('(pointer: coarse)').matches;}
  function syncDesktopCursor(){
   if(!desktop())return;
-  let kind='default',value='auto';
+  let kind='default',value='url("assets/art/ui/cursors/pointer.svg") 5 3, default';
   if(game.api.drawingAvailable?.()&&!blocked){kind=game.api.eraserActive?.()?'erase':!game.state.drawing&&!game.api.canStartStroke(hover)?'empty':'draw';const file={erase:'eraser',empty:'empty',draw:'pencil'}[kind],hotspot=kind==='draw'?'2 30':'16 16';value='url("assets/art/ui/cursors/'+file+'.svg") '+hotspot+', '+(kind==='empty'?'not-allowed':'crosshair');}
   game.dom.canvas.style.cursor=value;game.dom.canvas.dataset&&(game.dom.canvas.dataset.toolCursor=kind);
  }
@@ -21,6 +21,12 @@ DoodleDefender.systems.desktopPolish=function(game){
   if(!blocked||!e||e.detail===0)return false;
   blocked=false;game.state.paused=previousPause;game.state.last=performance.now();game.dom.$('focusResumeOverlay').hidden=true;game.api.syncDrawingControls?.();game.api.updateUI();return true;
  }
+ document.addEventListener?.('click',e=>{
+  const el=e.target?.closest?.('button,summary,.ucard,.scard,.discovery-choice');
+  if(!el||el.disabled||el.id==='eraserBtn'||el.id==='skipStudioIntro')return;
+  const id=el.id||'',role=el.matches?.('[role=tab],summary')?'tab':el.matches?.('.ucard,.discovery-choice')?'select':el.matches?.('.scard,#startBtn,#takeUpgradeBtn,#continueBtn,#continueMonsterIntroBtn,#continueSynergyBtn,#newRunBtn,#deathNewRunBtn,#endlessBtn,#betaBuyNode,#doodleChoice0,#doodleChoice1')?'confirm':/^(close|cancel|back)/i.test(id)||id==='doodleKeep'?'close':/Btn$/.test(id)&&/Hub|Options|Settings|Build|Monsters|Discoveries|Notebook|Scraps|Stats|Changelog|Backup|Report|pause/.test(id)?'open':'tap';
+  game.api.playUiSound?.(role);
+ });
  game.dom.canvas.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;hover=game.api.pointerPos?.(e)||null;syncDesktopCursor();});
  game.dom.canvas.addEventListener('pointerleave',()=>{hover=null;});
  window.addEventListener('blur',blockWindowFocus);

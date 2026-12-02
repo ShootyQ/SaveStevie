@@ -364,7 +364,7 @@ function takeInspectedReward(){
  const preview=activeRewardPreview;
  if(!preview||!game.state.inUpgrade||game.api.infoOpen()||!rewardOfferCards.some(entry=>entry.u===preview.u&&entry.card===preview.card))return;
  const base=game.catalog.upgrades.find(u=>u.name===preview.u.name);if(!base||!game.api.upgradeAvailable(base))return;
- game.api.selectReward(preview.u);
+ game.api.playUiSound?.('confirm');game.api.selectReward(preview.u);
  if(!game.state.inUpgrade)clearRewardPreview();
 }
 function handleRewardKey(event){
@@ -374,10 +374,13 @@ function handleRewardKey(event){
   if(first&&(!game.dom.upgradeOverlay.contains?.(active)||event.shiftKey&&active===first||!event.shiftKey&&active===last)){event.preventDefault();(event.shiftKey?last:first).focus({preventScroll:true});}return;
  }
  if(event.target?.isContentEditable||['INPUT','TEXTAREA','SELECT'].includes(event.target?.tagName))return;
+ if((event.key==='r'||event.key==='R')&&!game.dom.$('rerollBtn').hidden&&!game.dom.$('rerollBtn').disabled){
+  event.preventDefault();if(!event.repeat){game.api.playUiSound?.('open');reroll();}return;
+ }
  if(!/^[1-4]$/.test(event.key)&&!['Enter','Escape'].includes(event.key))return;
  if(event.repeat){event.preventDefault();return;}
- if(/^[1-4]$/.test(event.key)){const offer=rewardOfferCards[Number(event.key)-1];if(offer){event.preventDefault();inspectReward(offer.u,offer.card,true,true);}return;}
- if(event.key==='Escape'){event.preventDefault();if(!game.dom.$('effectReplacement').hidden){game.dom.$('effectReplacement').hidden=true;game.api.syncDesktopRewardPanel?.();game.dom.$('takeUpgradeBtn').focus?.({preventScroll:true});}else clearRewardPreview(true);return;}
+ if(/^[1-4]$/.test(event.key)){const offer=rewardOfferCards[Number(event.key)-1];if(offer){event.preventDefault();game.api.playUiSound?.('select');inspectReward(offer.u,offer.card,true,true);}return;}
+ if(event.key==='Escape'){event.preventDefault();game.api.playUiSound?.('close');if(!game.dom.$('effectReplacement').hidden){game.dom.$('effectReplacement').hidden=true;game.api.syncDesktopRewardPanel?.();game.dom.$('takeUpgradeBtn').focus?.({preventScroll:true});}else clearRewardPreview(true);return;}
  // Real replacement/cancel/reroll buttons keep their normal keyboard activation.
  if(event.target?.tagName==='BUTTON'&&event.target!==game.dom.$('takeUpgradeBtn'))return;
  if(!game.dom.$('effectReplacement').hidden){event.preventDefault();return;}
@@ -396,7 +399,7 @@ function rollCards(forceRare=false){
   game.dom.rewardText.textContent=forceRare?(game.api.desktopUiEnabled?.()?'Boss reward · Rare or better. Click or press 1–4 to inspect.':'Boss reward · Rare or better. Tap a card to inspect.'):game.api.desktopUiEnabled?.()?'Click a card to inspect, then choose your upgrade.':'Hover or tap a card, then choose your upgrade.';
   game.dom.$('rewardLuck').textContent='Luck '+game.state.stats.luck+' · Higher Luck makes rarer upgrades more likely.';
   game.dom.$('rewardLuckDetails').textContent=game.api.luckExplanation();
-  game.api.renderTool('rewardTool');game.dom.$('effectReplacement').hidden=true;
+  game.api.renderTool('rewardTool');game.api.syncDesktopSocketChip?.();game.dom.$('effectReplacement').hidden=true;
   game.dom.synergyNote.innerHTML='';
   game.dom.cardsEl.innerHTML='';
   const count=forceRare?4:(game.state.stats.extraChoice?4:3);
@@ -429,8 +432,8 @@ function renderUpgradeCards(picks,count=picks.length){
  clearRewardPreview();rewardOfferCards=[];
  game.dom.cardsEl.innerHTML='';game.dom.cardsEl.className='cards '+(count===4?'four':count===1?'dev-preview':'');
  picks.forEach((u,index)=>{
-  const c=document.createElement('div');c.className='ucard '+u.rarity;const stack=game.state.stacks[u.name]||0,preview=game.api.upgradePreview(u);
-  c.innerHTML=`<span class="reward-key" aria-hidden="true">${index+1}</span>${upgradeArtworkMarkup(u,72)}<div class="rarity">${u.rarity} · ${oneTimeUpgrades.has(u.name)?'UNLOCK':'+'+upgradeLevels(u)+' LEVEL'+(upgradeLevels(u)>1?'S':'')}</div><h3>${u.name==='Fire Ink'&&u.rarity==='legendary'?'Fire Ink · Backdraft':u.name==='Frost Ink'&&u.rarity==='legendary'?'Frost Ink · Iceberg':u.name==='Electric Ink'&&u.rarity==='legendary'?'Electric Ink · Tesla':game.api.paperLabel(u.name)}</h3><span class="card-level">${oneTimeUpgrades.has(u.name)?'One-time':effectKeys[u.name]?preview.before+' → '+preview.after:(stack?'Owned ×'+stack:'Utility')}</span>`;
+  const c=document.createElement('div');c.className='ucard '+u.rarity;const stack=game.state.stacks[u.name]||0,preview=game.api.upgradePreview(u),blurb=(u.desc||'').split(/(?<=[.!?])\s+/)[0]||'';
+  c.innerHTML=`<span class="reward-key" aria-hidden="true">${index+1}</span>${upgradeArtworkMarkup(u,72)}<div class="rarity">${u.rarity} · ${oneTimeUpgrades.has(u.name)?'UNLOCK':'+'+upgradeLevels(u)+' LEVEL'+(upgradeLevels(u)>1?'S':'')}</div><h3>${u.name==='Fire Ink'&&u.rarity==='legendary'?'Fire Ink · Backdraft':u.name==='Frost Ink'&&u.rarity==='legendary'?'Frost Ink · Iceberg':u.name==='Electric Ink'&&u.rarity==='legendary'?'Electric Ink · Tesla':game.api.paperLabel(u.name)}</h3><p class="card-blurb">${blurb}</p><span class="card-level">${oneTimeUpgrades.has(u.name)?'One-time':effectKeys[u.name]?preview.before+' → '+preview.after:(stack?'Owned ×'+stack:'Utility')}</span>`;
   bindArtworkFallback(c);c.setAttribute?.('role','button');c.setAttribute?.('tabindex','0');c.setAttribute?.('aria-controls','upgradeDetails');c.setAttribute?.('aria-expanded','false');c.setAttribute?.('aria-label',game.api.paperLabel(u.name)+', '+u.rarity+'. Inspect upgrade.');
   c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(game.api.desktopUiEnabled?.()&&e.key==='Enter'&&activeRewardPreview?.card===c&&game.dom.$('effectReplacement').hidden)takeInspectedReward();else inspectReward(u,c,true,true)}else if(e.key==='Escape'){e.preventDefault();clearRewardPreview(true)}};
   c.onclick=()=>inspectReward(u,c,true);
