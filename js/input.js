@@ -96,7 +96,7 @@ game.dom.$('inspectToolBtn').onclick=game.api.openBuild;
 for(const id of ['quickBuildBtn','deathInspectBuild','victoryInspectBuild'])game.dom.$(id).onclick=game.api.openBuild;
 window.addEventListener('keydown',e=>{if(game.api.desktopUiEnabled?.()&&e.key?.toLowerCase()==='b'&&!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!e.target?.isContentEditable&&!['INPUT','TEXTAREA','SELECT'].includes(e.target?.tagName)&&game.state.running&&!game.state.paused&&!game.state.inUpgrade&&!game.state.betweenWaves&&!game.state.awaitingSpec&&!game.api.infoOpen()){e.preventDefault();game.api.openBuild();}});
 for(const id of ['splashOptionsBtn'])game.dom.$(id).onclick=game.api.openOptions;
-game.dom.$('closeOptionsBtn').onclick=game.api.closeOptions;
+game.dom.$('closeOptionsBtn').onclick=()=>{if(!game.api.settingsBookBack?.())game.api.closeOptions();};
 for(const id of ['optionsStatsBtn'])game.dom.$(id).onclick=game.api.openStatistics;
 game.dom.$('closeStatisticsBtn').onclick=game.api.closeStatistics;
 game.dom.$('closeBuildBtn').onclick=game.api.closeBuild;

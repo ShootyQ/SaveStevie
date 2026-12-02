@@ -5,7 +5,7 @@ const root=path.resolve(process.argv[2]||path.join(__dirname,'..'));
  const context=await browser.newContext({viewport,hasTouch:true}),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.addInitScript(()=>{localStorage.setItem('saveStevieNotebookV1',JSON.stringify({version:2,scraps:100,lifetimeScraps:100,scrapTutorialDone:true,levels:{starterEraser:1}}));localStorage.setItem('saveStevieLessonsV1',JSON.stringify({draw:true,erase:true}));localStorage.setItem('saveStevieMusicMuted','yes');requestAnimationFrame=()=>0;});
  await page.route('http://127.0.0.1:8001/**',route=>{const name=new URL(route.request().url()).pathname.slice(1)||'index.html';let body;try{body=fs.readFileSync(path.join(root,name));}catch{return route.fulfill({status:404,body:''});}if(name==='game.js')body=body.toString().replace('const game = DoodleDefender.createGame();','const game = DoodleDefender.createGame();window.testGame=game;');return route.fulfill({body,contentType:name.endsWith('.js')?'text/javascript':name.endsWith('.css')?'text/css':name.endsWith('.png')?'image/png':name.endsWith('.svg')?'image/svg+xml':name.endsWith('.ttf')?'font/ttf':'text/html'});});
- await page.goto('http://127.0.0.1:8001/');await page.waitForFunction(()=>testGame.api.artworkReady());await page.click('#splashHubBtn');await page.click('#hubNotebookBtn');
+ await page.goto('http://127.0.0.1:8001/');await page.waitForFunction(()=>testGame.api.artworkReady());await page.click('#splashHubBtn');await page.click('#hubNotebookBtn');await page.click('#betaOverviewPageTab');
  assert(await page.locator('#betaScrapsOverlay').isVisible());assert(await page.locator('#betaTreeViewport').isVisible());assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
 
  assert.equal(await page.locator('.beta-tree-node .beta-node-action').count(),await page.locator('.beta-tree-node').count());
@@ -24,7 +24,7 @@ const root=path.resolve(process.argv[2]||path.join(__dirname,'..'));
  await page.evaluate(()=>testGame.api.selectBetaNode('inkLater'));
  assert.equal(await page.locator('#betaBuyNode').isDisabled(),true);
  assert.match(await page.locator('#beta-node-inkLater .beta-node-action').textContent(),/Inspect/);
- await page.evaluate(()=>testGame.api.selectBetaNode('tool'));
+ await page.evaluate(()=>testGame.api.selectBetaNode('health'));
  const note=page.locator('#betaNodeNote');assert.equal(await note.evaluate(e=>getComputedStyle(e).scrollbarWidth),'none');
  await note.evaluate(e=>{const extra=document.createElement('p');extra.style.height='1200px';extra.textContent='Long upgrade note';e.appendChild(extra);});
  await page.getByRole('button',{name:'Scroll upgrade note down',exact:true}).click();assert(await note.evaluate(e=>e.scrollTop>0));

@@ -6,19 +6,39 @@ DoodleDefender.systems.desktopUi=function(game){
  const books=new WeakMap(),settingsMenus=new WeakMap();let queued=false;
  function makeTabs(nav,items,select){
   nav.setAttribute('role','tablist');nav.setAttribute('aria-orientation','vertical');
-  items.forEach((item,i)=>{const button=document.createElement('button');button.type='button';button.id=item.id+'Tab';button.textContent=item.label;button.setAttribute('role','tab');button.setAttribute('aria-controls',item.id);item.button=button;nav.appendChild(button);button.onclick=()=>select(i);button.onkeydown=event=>{const keys={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1};if(event.key in keys||event.key==='Home'||event.key==='End'){event.preventDefault();const visible=items.filter(x=>!x.button.hidden),at=visible.indexOf(item),next=event.key==='Home'?0:event.key==='End'?visible.length-1:(at+(keys[event.key]||0)+visible.length)%visible.length;select(items.indexOf(visible[next]));visible[next].button.focus();}};});
+  items.forEach((item,i)=>{const button=document.createElement('button');button.type='button';button.id=item.id+'Tab';button.textContent=item.label;if(item.short){button.dataset.short=item.short;button.setAttribute('aria-label',item.label);}button.setAttribute('role','tab');button.setAttribute('aria-controls',item.id);item.button=button;nav.appendChild(button);button.onclick=()=>select(i);button.onkeydown=event=>{const keys={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1};if(event.key in keys||event.key==='Home'||event.key==='End'){event.preventDefault();const visible=items.filter(x=>!x.button.hidden),at=visible.indexOf(item),next=event.key==='Home'?0:event.key==='End'?visible.length-1:(at+(keys[event.key]||0)+visible.length)%visible.length;if(select(items.indexOf(visible[next]))!==false)visible[next].button.focus();}};});
  }
  function setHidden(node,hidden){if(node.hidden!==hidden)node.hidden=hidden;}
  function prepareSettings(card){
   let menu=settingsMenus.get(card);if(menu)return menu;
   card.classList.add('desktop-settings');
   const sectionFor=id=>game.dom.$(id).closest('.option-section'),display=game.dom.$('desktopDisplaySection'),dev=card.querySelector('.dev-mode-section'),links=card.querySelector('.options-links'),storage=game.dom.$('optionsStorageNote');
-  const layout=document.createElement('div');layout.className='desktop-settings-layout';const nav=document.createElement('nav');nav.className='desktop-settings-nav';nav.setAttribute('aria-label','Settings categories');const body=document.createElement('div');body.className='desktop-settings-body';layout.append(nav,body);
-  const items=[{id:'desktopSoundPanel',label:'Sound & music',nodes:[sectionFor('musicVolume')]},{id:'desktopControlsPanel',label:'Controls',nodes:[sectionFor('optionsIntros')]},{id:'desktopDisplayPanel',label:'Display',nodes:[display]},{id:'desktopNotebookPanel',label:'Notebook',nodes:[sectionFor('optionsScrapsBtn')]},{id:'desktopSavePanel',label:'Saves & support',nodes:[sectionFor('openBackupBtn'),links,storage]},{id:'desktopTestPanel',label:'Test a fight',nodes:[dev]}];
+  const layout=document.createElement('div');layout.className='desktop-settings-layout composition-layout';
+  const nav=document.createElement('nav');nav.className='desktop-settings-nav composition-tabs';nav.setAttribute('aria-label','Settings categories');
+  const body=document.createElement('div');body.className='desktop-settings-body composition-page';
+  const cover=document.createElement('div');cover.className='composition-cover';cover.setAttribute('aria-hidden','true');
+  const nameplate=document.createElement('span');nameplate.textContent='Settings';cover.appendChild(nameplate);
+  const page=document.createElement('div');page.className='composition-settings-page';
+  const pageNav=document.createElement('nav');pageNav.className='composition-page-nav';pageNav.setAttribute('aria-label','Settings page sections');pageNav.hidden=true;
+  const previous=document.createElement('button'),next=document.createElement('button');previous.type=next.type='button';previous.textContent='↑ Previous';next.textContent='Next ↓';pageNav.append(previous,next);
+  page.append(body,pageNav,cover);layout.append(page,nav);
+  function updateSectionNav(){
+   const overflow=body.scrollHeight>body.clientHeight+2;
+   setHidden(pageNav,!overflow||layout.classList.contains('composition-closed'));
+   previous.disabled=body.scrollTop<2;
+   next.disabled=body.scrollTop+body.clientHeight>=body.scrollHeight-2;
+  }
+  previous.onclick=()=>body.scrollBy(0,-Math.max(48,body.clientHeight-24));
+  next.onclick=()=>body.scrollBy(0,Math.max(48,body.clientHeight-24));
+  body.addEventListener('scroll',updateSectionNav);
+  if(typeof ResizeObserver==='function')new ResizeObserver(updateSectionNav).observe(body);
+  const items=[{id:'desktopSoundPanel',label:'Sound & music',short:'Sound',nodes:[sectionFor('musicVolume')]},{id:'desktopControlsPanel',label:'Controls',nodes:[sectionFor('optionsIntros')]},{id:'desktopDisplayPanel',label:'Display',nodes:[display]},{id:'desktopNotebookPanel',label:'Notebook',nodes:[sectionFor('optionsScrapsBtn')]},{id:'desktopSavePanel',label:'Saves & support',short:'Saves',nodes:[sectionFor('openBackupBtn'),links,storage]},{id:'desktopTestPanel',label:'Test a fight',short:'Test',nodes:[dev]}];
   for(const item of items){const panel=document.createElement('section');panel.id=item.id;panel.className='desktop-settings-panel';panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby',item.id+'Tab');panel.tabIndex=0;item.panel=panel;for(const node of item.nodes)if(node)panel.appendChild(node);body.appendChild(panel);}
   card.appendChild(layout);
-  menu={items,selected:0,select(index){this.selected=index;for(const [i,item] of items.entries()){setHidden(item.panel,i!==index);item.button.setAttribute('aria-selected',String(i===index));item.button.tabIndex=i===index?0:-1;}if(index===5&&game.dom.$('testLabPanel').hidden)game.api.openTestLab();game.api.updateStevieGuides?.();}};
-  makeTabs(nav,items,index=>menu.select(index));items[2].button.hidden=display.hidden;menu.select(0);settingsMenus.set(card,menu);
+  menu={items,selected:-1,select(index){
+   this.selected=index;layout.classList.toggle('composition-closed',index===-1);setHidden(cover,index!==-1);setHidden(body,index===-1);
+   game.dom.$('closeOptionsBtn').textContent=index===-1?'Close':'Back';for(const [i,item] of items.entries()){setHidden(item.panel,i!==index);item.button.setAttribute('aria-selected',String(i===index));item.button.tabIndex=i===Math.max(0,index)?0:-1;}if(index===5&&game.dom.$('testLabPanel').hidden)game.api.openTestLab();body.scrollTop=0;updateSectionNav();game.api.updateStevieGuides?.();}};
+  makeTabs(nav,items,index=>menu.select(index));items[2].button.hidden=display.hidden;menu.select(-1);settingsMenus.set(card,menu);
   // Keep the touch preferences in the phone layout; desktop gets its actual controls.
   for(const id of ['eraserToggle','eraserLeft','eraserSize'])game.dom.$(id).closest('label').classList.add('desktop-touch-option');
   const controls=items[1].nodes[0],map=document.createElement('dl');map.className='desktop-control-map';
@@ -32,7 +52,7 @@ DoodleDefender.systems.desktopUi=function(game){
   menu.selectTest=index=>{for(const [i,item] of testItems.entries()){setHidden(item.panel,i!==index);item.button.setAttribute('aria-selected',String(i===index));item.button.tabIndex=i===index?0:-1;}};
   for(const item of testItems){item.panel.setAttribute('role','tabpanel');item.panel.setAttribute('aria-labelledby',item.id+'Tab');}makeTabs(testNav,testItems,index=>menu.selectTest(index));testNav.setAttribute('aria-orientation','horizontal');menu.selectTest(0);
   game.dom.$('testLabBtn').classList.add('desktop-touch-option');
-  game.dom.$('desktopApplyDisplay').textContent='Apply changes';game.dom.$('desktopResetDisplay').textContent='Reset defaults';display.querySelector('.option-help').textContent='F11 toggles fullscreen. Fullscreen uses your monitor’s resolution. Lower quality or FPS can improve performance without changing gameplay speed.';
+  game.dom.$('desktopApplyDisplay').textContent='Apply changes';game.dom.$('desktopResetDisplay').textContent='Reset defaults';
   game.dom.$('startTestBtn').textContent='Start test';game.dom.$('repeatTestBtn').textContent='Repeat last';
   return menu;
  }
@@ -63,6 +83,8 @@ DoodleDefender.systems.desktopUi=function(game){
  const scrollUpdaters=[];
  function prepareDesktopPages(kind){
   for(const fn of scrollUpdaters)fn();
+  const settings=game.dom.$('optionsOverlay')?.querySelector?.('.options-book');
+  if(settings?.getClientRects().length)prepareSettings(settings);
   if(!enabled||!document.querySelectorAll)return;
   const overlay=kind?game.dom.$(kind+'Overlay'):null;
   for(const card of (overlay||document).querySelectorAll('.cardbox')){
@@ -84,6 +106,18 @@ DoodleDefender.systems.desktopUi=function(game){
    }
    rebuild(book);
   }
+ }
+ function settingsBookBack(){
+  const card=game.dom.$('optionsOverlay')?.querySelector?.('.options-book');
+  const menu=card&&settingsMenus.get(card);
+  if(!menu||menu.selected<0)return false;
+  const tab=menu.items[menu.selected].button;
+  menu.select(-1);tab.tabIndex=0;menu.items[0].button.tabIndex=tab===menu.items[0].button?0:-1;tab.focus();
+  return true;
+ }
+ function resetSettingsBook(){
+  const card=game.dom.$('optionsOverlay')?.querySelector?.('.options-book');
+  if(card?.getClientRects().length)prepareSettings(card).select(-1);
  }
  function rebuild(b){
   for(const n of b.content.querySelectorAll('[data-desktop-page-hidden]'))n.removeAttribute('data-desktop-page-hidden');b.content.style.transform='';b.content.style.width='';
@@ -150,5 +184,5 @@ DoodleDefender.systems.desktopUi=function(game){
   new MutationObserver(update).observe(page,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','open']});
   window.addEventListener('resize',update);update();
  }
- const api={syncDesktopRewardPanel,syncDesktopSocketChip,desktopUiEnabled:()=>enabled,prepareDesktopPages,revealDesktopTarget};Object.assign(game.api,api);return api;
+ const api={makeCompositionTabs:makeTabs,settingsBookBack,resetSettingsBook,syncDesktopRewardPanel,syncDesktopSocketChip,desktopUiEnabled:()=>enabled,prepareDesktopPages,revealDesktopTarget};Object.assign(game.api,api);return api;
 };

@@ -1263,14 +1263,13 @@ html.native-app{--native-top:env(safe-area-inset-top,0px)}
 #hubOverlay #hubBetaScrapsBtn{color:#6c4590;--scrap-art:url('assets/art/ui/recess-pencil.svg')}
 #betaScrapsOverlay{position:fixed;inset:0;z-index:30;width:100%;height:100dvh;padding:0;background:#e9dfca;overflow:hidden;align-items:stretch;justify-items:stretch}
 html.native-app #betaScrapsOverlay{padding:0}
-.beta-tree-viewport{position:relative;width:100%;height:100%;overflow:hidden;overflow:clip;background:#ede5d2 url('assets/art/ui/recess-sheet.svg') center/100% 100% no-repeat;touch-action:none;user-select:none;cursor:grab;color:#303c3d}
+.beta-tree-viewport{position:relative;width:100%;height:100%;overflow:hidden;overflow:clip;background:#292b2d;touch-action:none;user-select:none;cursor:grab;color:#303c3d}
 .beta-tree-viewport:active{cursor:grabbing}.beta-tree-viewport:focus-visible{outline:3px dashed #315eb3;outline-offset:-6px}
-.beta-tree-board{position:absolute;top:0;left:0;width:2400px;height:2600px;transform-origin:0 0;will-change:transform}.beta-tree-background{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.beta-tree-board{position:absolute;top:0;left:0;width:2400px;height:2600px;transform-origin:0 0;will-change:transform}
 .beta-branch-title{position:absolute;margin:0;padding:0 5px;min-height:34px;box-shadow:none;border:0;border-radius:0;background:none;color:#294b70;font-family:'Stevie Pencil',cursive;font-size:30px;line-height:1;cursor:pointer;text-shadow:0 1px #fff;transform:rotate(-1deg)}
 .beta-branch-title:hover{background:none;box-shadow:none;color:#416f32;transform:rotate(1deg)}
 .beta-tree-node{--tilt:-1deg;position:absolute;isolation:isolate;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 16px;border:0;border-radius:0;background:none;color:#29383d;box-shadow:none;cursor:pointer;font-family:'Stevie Pencil',cursive;font-size:23px;line-height:1.05;text-align:left;transform:rotate(var(--tilt))}
-.beta-tree-node::before{content:'';position:absolute;inset:-6px -5px;z-index:-1;background:url('assets/art/ui/menu-scrap.png') center/100% 140% no-repeat;filter:drop-shadow(1px 3px 1px #65583f45);pointer-events:none}
-.beta-tree-node::after{content:'';position:absolute;top:-8px;left:calc(50% - 22px);width:44px;height:14px;background:url('assets/art/ui/tape.svg') center/100% 100% no-repeat;transform:rotate(8deg);opacity:.85;pointer-events:none}
+#beta-node-tool::before{content:"";position:absolute;z-index:-1;pointer-events:none}
 .beta-tree-node:nth-of-type(even){--tilt:1.3deg}.beta-tree-node strong{font-weight:400}.beta-tree-node span{font-size:16px;white-space:nowrap;color:#544e42}
 .beta-tree-node.available{color:#386330}.beta-tree-node.owned{color:#386330}.beta-tree-node.owned span{color:#386330}.beta-tree-node.locked,.beta-tree-node.future{color:#756a59}.beta-tree-node:hover{background:none;box-shadow:none;transform:rotate(calc(var(--tilt) - 1deg))}.beta-tree-node[aria-pressed=true]::before{filter:drop-shadow(0 0 3px #315eb399) drop-shadow(1px 4px 1px #65583f45)}
 .beta-tree-node:focus-visible,.beta-branch-title:focus-visible{outline:3px dashed #315eb3;outline-offset:6px}
@@ -1278,7 +1277,7 @@ html.native-app #betaScrapsOverlay{padding:0}
 #betaHeldTool{position:absolute;left:809px;top:494px;width:148px;height:74px;transform:rotate(-67deg);pointer-events:none}#betaHeldTool .instrument-hero{width:100%;margin:0}
 .beta-map-title{position:absolute;z-index:1;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%) rotate(-2deg);font-family:'Stevie Pencil',cursive;font-size:29px;line-height:1;margin:0;color:#315eb3;text-shadow:1px 1px #fff7dc;pointer-events:none}.beta-map-title small{font-size:15px;color:#925644}
 .beta-map-note{position:absolute;z-index:2;isolation:isolate;border:0;border-radius:0;background:none;color:#314a3e;box-shadow:none;font-family:'Stevie Pencil',cursive;min-height:48px;padding:12px 18px;font-size:23px;transform:rotate(-3deg);cursor:pointer}
-.beta-map-note::before{content:'';position:absolute;inset:-6px;z-index:-1;background:url('assets/art/ui/menu-scrap.png') center/100% 145% no-repeat;filter:drop-shadow(1px 3px 2px #65583f55);pointer-events:none}.beta-map-note::after{content:'';position:absolute;top:-9px;left:calc(50% - 25px);width:50px;height:16px;background:url('assets/art/ui/tape.svg') center/100% 100% no-repeat;transform:rotate(6deg);pointer-events:none}.beta-map-note:hover{background:none;box-shadow:none;transform:rotate(-1deg)}
+.beta-map-note:hover{transform:rotate(-1deg)}
 .beta-map-back{top:calc(16px + env(safe-area-inset-top,0px));left:calc(15px + env(safe-area-inset-left,0px))}.beta-map-fit{bottom:calc(16px + env(safe-area-inset-bottom,0px));right:calc(18px + env(safe-area-inset-right,0px));transform:rotate(2deg);font-size:20px}
 .beta-map-wallet{position:absolute;right:calc(20px + env(safe-area-inset-right,0px));top:calc(15px + env(safe-area-inset-top,0px));margin:0;padding:4px 9px;font-family:'Stevie Pencil',cursive;font-size:21px;color:#4f4b3d;background:#fff5dce0;clip-path:polygon(3% 0,98% 4%,100% 92%,1% 100%);transform:rotate(2deg);pointer-events:none}
 .beta-map-hint{position:absolute;bottom:calc(10px + env(safe-area-inset-bottom,0px));left:calc(16px + env(safe-area-inset-left,0px));margin:0;padding:5px 9px;font-family:'Stevie Pencil',cursive;font-size:17px;line-height:1.2;color:#595443;background:#fff5dce0;clip-path:polygon(1% 4%,98% 0,100% 96%,3% 100%);pointer-events:none}
@@ -1295,10 +1294,8 @@ html.native-app #betaScrapsOverlay{padding:0}
 .beta-branch-title{font-size:31px;min-height:40px;cursor:default}
 .beta-tree-node{min-height:88px;display:block;text-align:center;font-size:28px;padding:15px 20px}
 .beta-tree-node strong{display:block}.beta-tree-node span{display:block;font-size:20px;white-space:normal;margin-top:8px}
-.beta-tree-node::before{inset:-10px -8px;background-size:100% 145%}
-.beta-tree-node::after{width:60px;height:18px;left:calc(50% - 30px);top:-12px}
 .beta-tree-node.future{font-size:25px;opacity:.65;min-height:80px}
-.beta-tree-node.future::after{opacity:.55}.beta-tree-node.locked{color:#847a69}
+.beta-tree-node.locked{color:#847a69}
 #beta-node-start{font-size:30px}.beta-branch-title:hover{transform:rotate(-1deg);color:#294b70}
 
 /* Handwritten directions belong to the radial map, not a separate toolbar. */
@@ -1371,21 +1368,43 @@ html.native-app #bossOvertime{top:8px}
 .beta-tree-stevie{z-index:2}#betaHeldTool{z-index:1;left:1131.5px;width:148px;height:74px;transform:rotate(110deg)}
 #beta-node-tool{padding:18px 45px 10px;min-height:100px;overflow:visible}
 #beta-node-tool::before{inset:-13px -18px;background:url('assets/art/ui/pencil-case.svg') center/100% 100% no-repeat}
-#beta-node-tool::after{display:none}#beta-node-tool strong{position:relative;font-size:29px;color:#354f43}
+#beta-node-tool strong{position:relative;font-size:29px;color:#354f43}
 #beta-node-tool > span{position:relative;font-size:19px;color:#4e5947}
 .case-node-preview{position:absolute;left:5px;top:-53px;width:145px;transform:rotate(-12deg);z-index:-1;pointer-events:none}.case-node-preview .instrument-hero{width:100%;margin:0}
-.beta-node-note.pencil-case-note{width:min(600px,calc(100% - 24px));background-image:url('assets/art/ui/beta-unfolded-note.svg');padding:27px 25px 18px}
-.pencil-case-note #betaNodeArt{display:block}.pencil-case-note h3{margin-bottom:2px}.case-owner{color:#69694d;transform:rotate(-2deg);font-size:17px!important;margin:4px 0 12px!important}
-.case-unzip{height:24px;background:repeating-linear-gradient(90deg,#ddc995 0 3px,#424d39 3px 5px);border:7px solid #74836a;border-radius:45% 4px 35% 4px;box-shadow:0 3px 0 #40543d;transform:rotate(1deg);position:relative;margin:12px 0 8px}
-.case-unzip::after{content:'';position:absolute;right:-4px;top:-9px;width:12px;height:30px;border:3px solid #514b39;background:#d6bf86;border-radius:4px;transform:rotate(15deg)}
-.case-collection{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px 12px;padding:16px 13px 18px;background:#899779 url('assets/art/ui/pencil-case.svg') center/cover;border:3px solid #4b5a43;border-radius:4% 2% 6% 3%;box-shadow:inset 0 0 0 4px #d2c69c;position:relative}
-.case-tool{margin:0;min-width:0;padding:4px 5px 6px;position:relative;background:#f4ebd4;clip-path:polygon(1% 2%,98% 0,100% 96%,2% 100%);transform:rotate(-2deg)}
-.case-tool:nth-child(even){transform:rotate(2deg)}#betaNodeArt .case-tool .instrument-hero{width:100%;max-width:none;margin:-6px 0 -12px}.case-tool figcaption{text-align:center;line-height:1.05;color:#444c3e;font-size:17px}.case-tool b{font-weight:400;display:block}.case-tool small{display:block;font-size:13px;margin-top:4px;color:#687041}
-.case-tool.future-tool{background:#d5d6bd}.case-tool.future-tool .instrument-hero{opacity:.35;filter:grayscale(1)}.case-tool.next-tool{background:#fff0bd}.case-tool.next-tool small{color:#8b5527}.case-tool.earned small{color:#396741}.case-scribble{font-size:16px!important;text-align:right;color:#756552;transform:rotate(-2deg);margin:7px 0!important}
-.pencil-case-note .case-collection{animation:case-unfold .25s ease-out}.pencil-case-note #betaBuyNode{background:#ecedce;clip-path:polygon(1% 3%,98% 0,100% 95%,2% 100%);color:#365431}
-@keyframes case-unfold{from{opacity:.2;transform:translateY(-8px) rotate(-2deg)}to{opacity:1;transform:none}}
-@media(max-width:600px){.beta-node-note.pencil-case-note{padding:25px 19px 16px}.case-collection{gap:7px;padding:12px 8px}.case-tool{padding:3px 3px 6px}.case-tool figcaption{font-size:15px}.case-tool small{font-size:12px}.pencil-case-note #betaNodeDescription{font-size:17px}}
-@media(prefers-reduced-motion:reduce){.pencil-case-note .case-collection{animation:none}}
+/* Browse the Pencil Case one illustrated tool at a time. */
+.beta-node-note.pencil-case-note{
+  width:min(470px,calc(100% - 24px));
+  max-height:calc(100% - 16px);
+  overflow:clip;
+  padding:22px 22px 15px;
+}
+.pencil-case-note :is(.notebook-scroll-controls,#betaNodeArt,#betaNodeDescription,#betaNodeEffect,#betaNodeRequirement){display:none}
+.case-navigation{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;margin:6px 0}
+.case-navigation :is(button,select){min-width:0;min-height:40px;padding:3px 6px;color:#344b36;background:#fff8e6;border:1px solid #84765a;border-radius:5px;font:18px 'Stevie Pencil',cursive}
+.case-navigation button:disabled{opacity:.45}
+.case-collection{
+  display:flex;align-items:center;gap:8px;
+  padding:5px 10px;background:#f7eed8;
+  border:2px dashed #81906c;border-radius:5px 8px 5px 9px;
+}
+#caseToolArt{flex:0 0 min(42%,190px,30dvh);min-width:0}
+#caseToolArt .instrument-hero{width:100%;margin:0}
+#caseToolArt .tool-socket{height:22%}
+#caseToolArt .socket-plus{font-size:clamp(9px,2vw,15px)}
+.case-tool-details{min-width:0}
+.case-tool-details p{margin:2px 0;font-size:17px}
+#caseToolStatus{color:#486937;font-weight:bold}
+.pencil-case-note #betaBuyNode{min-height:40px;margin-top:8px}
+.pencil-case-note #betaTreeStatus{margin:4px 0;font-size:14px}
+.pencil-case-note #betaTreeStatus:empty{display:none}
+.pencil-case-note #betaFoldNote{margin-top:4px}
+@media(max-height:430px){
+  .beta-node-note.pencil-case-note{padding:14px 16px 9px}
+  .pencil-case-note h3{font-size:25px;margin:3px 0}
+  .case-navigation{margin:4px 0}
+  .case-tool-details p{font-size:15px}
+}
+
 
 #desktopDisplaySection[hidden]{display:none!important}
 .desktop-display-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
@@ -2235,11 +2254,11 @@ html.desktop-ui .specialize-keys{display:block}
 /* Studio ident: warm light paper preserves the black-and-red logo's contrast. */
 #studioIntro{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;padding:32px;background:#faf8f2;color:#292825;opacity:1}
 #studioIntro[hidden]{display:none!important}
-#studioIntroLogo{display:block;width:min(76vw,820px);max-height:55dvh;object-fit:contain}
+#studioIntroLogo{display:block;opacity:0;width:min(76vw,820px);max-height:55dvh;object-fit:contain}
 .studio-intro-visible #studioIntroLogo{animation:studioLogoIn .5s ease-out both}
 #studioIntro.studio-intro-leaving{opacity:0;transition:opacity .4s ease-in}
 #skipStudioIntro{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));background:none;border:0;box-shadow:none;color:#655f55;font:16px system-ui,sans-serif;padding:12px 20px;min-height:44px}
-#skipStudioIntro:focus-visible{outline:2px dashed #962323;outline-offset:3px}
+#skipStudioIntro:hover,#skipStudioIntro:focus-visible{outline:none;text-decoration:underline;text-underline-offset:4px}
 @keyframes studioLogoIn{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){#studioIntro{display:none!important}.studio-intro-visible #studioIntroLogo{animation:none}}
 
@@ -2270,19 +2289,18 @@ html.native-app #startOverlay{background:repeating-linear-gradient(0deg,#f7f1df 
   padding:28px 36px 22px 60px;
   grid-template-areas:'art title' 'art tagline' 'art progress' 'art start' 'art hub' 'art settings' 'footer footer';
   gap:10px 30px;
-  background:
-    linear-gradient(90deg,transparent 42px,rgba(214,134,134,.34) 42px 43.5px,transparent 43.5px),
-    repeating-linear-gradient(0deg,#fffaf0 0 27px,rgba(164,188,206,.24) 27px 28px);
-  border:2px solid #8c7d61;border-radius:6px 16px 12px 6px;
-  box-shadow:0 3px 0 #ebe3cd,0 7px 0 #dfd5bc,0 11px 0 #c6b898,0 22px 54px rgba(10,16,20,.46);
+  background:url('assets/art/ui/beta-unfolded-note.svg') center/100% 100% no-repeat;
+  border:0;border-radius:0;
+  box-shadow:none;
+  filter:drop-shadow(2px 10px 14px #0a101470);
 }
 #startOverlay .splash-box:has(#splashQuitBtn:not([hidden])){
   grid-template-areas:'art title' 'art tagline' 'art progress' 'art start' 'art hub' 'art settings' 'art quit' 'footer footer';
 }
-#startOverlay .splash-box::before{
-  display:block;content:'';position:absolute;left:14px;top:24px;width:14px;height:calc(100% - 48px);
-  background:radial-gradient(circle,var(--desk-bg) 0 5px,#c1b398 5px 6px,transparent 6.5px) center top/14px 48px repeat-y;
-  pointer-events:none;
+#startOverlay button.paper-slip:focus-visible{
+  outline:none;
+  text-decoration:underline 2px;
+  text-underline-offset:6px;
 }
 #startOverlay .splash-art{filter:drop-shadow(1px 3px 3px rgba(88,74,48,.22))}
 #startOverlay .splash-tagline{margin:0 0 2px}
@@ -2297,10 +2315,9 @@ html.native-app #startOverlay{background:repeating-linear-gradient(0deg,#f7f1df 
 @media(max-width:600px){
   #startOverlay .splash-box,
   #startOverlay .splash-box:has(#splashQuitBtn:not([hidden])){
-    padding:18px 16px;border-radius:6px 12px 10px 6px;
+    padding:24px 20px;
     grid-template-columns:minmax(0,1fr);
     grid-template-areas:'title' 'art' 'tagline' 'progress' 'start' 'hub' 'settings' 'footer';
-    background:repeating-linear-gradient(0deg,#fffaf0 0 27px,rgba(164,188,206,.22) 27px 28px);
   }
   #startOverlay .splash-box:has(#splashQuitBtn:not([hidden])){
     grid-template-areas:'title' 'art' 'tagline' 'progress' 'start' 'hub' 'settings' 'quit' 'footer';
@@ -2312,32 +2329,10 @@ html.native-app #startOverlay{background:repeating-linear-gradient(0deg,#f7f1df 
   #startOverlay .splash-box{padding:12px 18px 10px 44px;gap:6px 22px}
   #startOverlay .splash-progress{display:none}
 }
-html.native-app #startOverlay .splash-box{border:0;box-shadow:none;padding:18px 16px;background:transparent}
+html.native-app #startOverlay .splash-box{padding:24px 20px}
 html.native-app #startOverlay .splash-box::before{display:none}
 
-/* Settings: colored notebook divider tabs and paper form controls on PC. */
-html.desktop-ui #optionsOverlay .desktop-settings .desktop-settings-nav{gap:9px;padding:6px 14px 6px 2px}
-html.desktop-ui #optionsOverlay .desktop-settings .desktop-settings-nav button{
-  --tab-accent:#4672c4;
-  position:relative;width:100%;text-align:left;padding:8px 12px 8px 14px;
-  background:#f1e8d2;color:#4a565d;border:1.5px solid #b5a687;border-left:5px solid var(--tab-accent);
-  border-radius:4px 10px 8px 4px;box-shadow:1px 2px 0 rgba(114,103,79,.22);
-  font-family:var(--font-hand);font-size:21px;line-height:1.1;
-  transition:transform .12s,background-color .12s,box-shadow .12s;
-}
-html.desktop-ui #optionsOverlay .desktop-settings .desktop-settings-nav button:hover:not([aria-selected=true]){
-  background:#faf3e0;transform:translateX(2px);
-}
-html.desktop-ui #optionsOverlay .desktop-settings .desktop-settings-nav button[aria-selected=true]{
-  background:#fffdf5;color:var(--ink-blue);border-color:var(--tab-accent);border-left-width:6px;
-  box-shadow:2px 3px 0 rgba(88,74,48,.26);transform:translateX(4px);
-}
-#desktopSoundPanelTab{--tab-accent:#4672c4}
-#desktopControlsPanelTab{--tab-accent:#457a50}
-#desktopDisplayPanelTab{--tab-accent:#c48c28}
-#desktopNotebookPanelTab{--tab-accent:#8253b8}
-#desktopSavePanelTab{--tab-accent:#b06548}
-#desktopTestPanelTab{--tab-accent:#667078}
+/* Settings form controls. */
 #optionsOverlay .options-book select{
   background:var(--paper-bright);color:var(--ink-graphite);border:1.5px solid var(--paper-edge);
   border-radius:4px 7px 5px 6px;box-shadow:inset 0 1px 2px rgba(77,65,45,.1);padding:6px 10px;
@@ -2592,3 +2587,175 @@ html.desktop-ui .desktop-rewards #cards .card-level{
 
 
 
+
+/* Open composition book: a speckled cover and one ruled spread. */
+.beta-tree-viewport{
+  background:url('assets/art/ui/composition-cover.png') repeat,
+    linear-gradient(120deg,#3a3a3d,#25262a 45%,#35363a);
+}
+.beta-tree-board{
+  border-radius:22px 45px 45px 22px;
+  background:
+    linear-gradient(90deg,transparent 48%,#83705314 49.3%,#66534055 50%,#fffdf1c9 50.5%,transparent 52%),
+    linear-gradient(90deg,transparent 3.9%,#bd656682 4% 4.12%,transparent 4.22% 53.9%,#bd656682 54% 54.12%,transparent 54.22%),
+    repeating-linear-gradient(#fff9e7 0 42px,#a9bfcb 42px 44px);
+  box-shadow:0 8px #e0d4b8,0 17px #b9aa8c,0 35px 65px #161313a8;
+}
+.beta-tree-node:not(#beta-node-tool){
+  background:#fff9e7e0;
+  border-color:#756950;
+  box-shadow:none;
+}
+.beta-tree-node[data-buyable=true]:not(#beta-node-tool) strong{
+  display:table;margin-inline:auto;
+  background:linear-gradient(177deg,transparent 19%,#f1d1619c 20% 90%,transparent 91%);
+}
+.beta-tree-node.owned:not(#beta-node-tool) .beta-node-state{color:#396647}
+.beta-tree-node.locked:not(#beta-node-tool){background:#f6f0e3d9;color:#5f5b52}
+.beta-tree-node:not(#beta-node-tool) .beta-node-action{
+  padding:0 4px;border:0;background:none;box-shadow:none;
+  text-decoration:underline;text-underline-offset:3px;
+}
+.beta-tree-node:not(#beta-node-tool):hover{background:#fff3ca}
+.beta-tree-node[aria-pressed=true]{outline-color:#5d653e;box-shadow:none}
+.beta-tree-node[aria-pressed=true]::before{filter:none}
+.beta-tree-node.ink-color-node:not(#beta-node-tool){border-left-color:var(--ink-color)}
+html #betaScrapsOverlay :is(.beta-tree-node,.beta-branch-title,.beta-map-note):focus-visible{outline-color:#594734}
+@media(forced-colors:active){
+  html #betaScrapsOverlay :is(.beta-tree-node,.beta-branch-title,.beta-map-note):focus-visible{outline-color:Highlight}
+}
+.beta-branch-title{border:0;background:#fff9e8d9;text-decoration-style:wavy}
+#beta-branch-paper{color:#944638}
+#beta-branch-ink{color:#365d88}
+#beta-branch-fort{color:#3e6849}
+#beta-branch-survival{color:#7d532f}
+#beta-branch-elements{color:#724884}
+#beta-branch-shapes{color:#325f67}
+.beta-map-note,.beta-map-title,.beta-map-wallet,.beta-map-hint{
+  border:1px solid #a7997c;border-radius:4px;clip-path:none;
+  background:#fff5dc;box-shadow:1px 2px 0 #241c174d;
+}
+.beta-map-title{padding:4px 14px}
+.beta-map-note:hover{background:#fffaf0}
+
+/* Shared composition covers, pages and paper tabs. */
+.composition-cover{
+  width:min(100%,400px);
+  height:100%;
+  max-height:560px;
+  min-height:0;
+  margin:auto;
+  display:grid;
+  place-items:start center;
+  padding:clamp(22px,7dvh,65px) 20px 20px 36px;
+  border:1px solid #141619;
+  border-radius:6px 22px 20px 5px;
+  background:
+    linear-gradient(90deg,#151719 0 21px,#444447 22px,#101214 25px,transparent 29px),
+    var(--composition-texture,url('assets/art/ui/composition-classic.png')) repeat,
+    #25262a;
+  box-shadow:3px 4px #d6cab3,5px 7px #efe7d1,7px 11px #171a1f,3px 16px 28px #1118;
+}
+.composition-cover span{
+  color:#282d34;background:#f9edd1;border:double 4px #6f6756;border-radius:4px;
+  padding:12px clamp(14px,4vw,46px);
+  font:clamp(25px,5vw,47px)/1.05 'Stevie Pencil',cursive;
+  text-align:center;transform:rotate(-2deg);
+}
+.composition-worn{--composition-texture:url('assets/art/ui/composition-worn.png');border-color:#514a3f;border-bottom-width:4px;background-color:#343136}
+.composition-worn span::after{content:' ☆';color:#655b50;font-size:.63em}
+.composition-cover[hidden],.composition-page[hidden],.composition-page-nav[hidden],
+.desktop-display-fields label[hidden]{display:none!important}
+.composition-tabs{
+  display:flex;flex-direction:column;justify-content:center;align-self:stretch;
+  gap:4px;padding:4px 5px 9px 0;min-width:0;
+}
+html #optionsOverlay .desktop-settings .composition-tabs button,
+html #betaScrapsOverlay .composition-tabs button{
+  --sticky:#f8e39a;
+  background:linear-gradient(113deg,#29190716 0%,transparent 19%,#fff5 74%,#2221),var(--sticky);
+  min-height:44px!important;min-width:0;width:100%;padding:3px 5px!important;
+  border:1px solid #6d5938;border-radius:1px 7px 4px 2px;
+  box-shadow:2px 2px #17141754;
+  color:#2b2c28;font:clamp(15px,2.1vw,22px)/1 'Stevie Pencil',cursive!important;
+  overflow-wrap:anywhere;transform:none;text-align:center;
+}
+html :is(#optionsOverlay .desktop-settings,#betaScrapsOverlay) .composition-tabs button:nth-child(2){--sticky:#fac9a8;border-bottom-right-radius:13px}
+html :is(#optionsOverlay .desktop-settings,#betaScrapsOverlay) .composition-tabs button:nth-child(3){--sticky:#c3def5;transform:rotate(.8deg)}
+html :is(#optionsOverlay .desktop-settings,#betaScrapsOverlay) .composition-tabs button:nth-child(4){--sticky:#cae7c8;border-radius:3px 4px 10px 1px}
+html :is(#optionsOverlay .desktop-settings,#betaScrapsOverlay) .composition-tabs button:nth-child(5){--sticky:#e6d4f2;transform:rotate(-1.1deg)}
+html :is(#optionsOverlay .desktop-settings,#betaScrapsOverlay) .composition-tabs button:nth-child(6){--sticky:#ffcbd2;border-radius:1px 10px 3px 4px}
+html :is(#optionsOverlay .desktop-settings,#betaScrapsOverlay) .composition-tabs button:nth-child(7){--sticky:#e1ebad}
+html :is(#optionsOverlay .desktop-settings,#betaScrapsOverlay) .composition-tabs button[aria-selected=true]{
+  transform:translateX(-5px);
+  border-inline-start:5px solid #403727;font-weight:bold!important;
+  text-decoration:underline;text-underline-offset:3px;
+}
+html :is(#optionsOverlay .desktop-settings,#betaScrapsOverlay) .composition-tabs button:focus-visible{
+  outline:2px dashed #ffffe9;outline-offset:2px;
+}
+html #optionsOverlay .options-book.desktop-settings{
+  display:flex;flex-direction:column;width:min(100%,1040px);max-width:none;
+  height:min(730px,calc(100dvh - 24px));max-height:calc(100dvh - 24px);min-height:0;
+  padding:12px;background:#27282d;border:2px solid #16171a;border-radius:8px;
+  box-shadow:0 10px 28px #08090b9e;filter:none;overflow:hidden;
+}
+html #optionsOverlay .desktop-settings .build-heading{flex:none;background:none;padding:0 0 8px;margin:0;align-items:center}
+html #optionsOverlay .desktop-settings .build-heading h2{color:#fff6da;font-size:26px;margin:0}
+html #optionsOverlay .desktop-settings :is(.settings-whisper,.section-kicker){display:none}
+html #optionsOverlay .desktop-settings .composition-layout{grid-template-columns:minmax(0,1fr) minmax(66px,16%);gap:8px}
+html #optionsOverlay .desktop-settings .composition-tabs{border:0;padding:4px 5px 9px 0;gap:4px}
+html :is(#optionsOverlay .desktop-settings,#betaScrapsOverlay) .composition-tabs button:hover{filter:brightness(1.05)}
+.composition-settings-page{display:flex;flex-direction:column;min-height:0;min-width:0}
+.composition-page{
+  flex:1;min-height:0;overflow:hidden;
+  background:linear-gradient(90deg,transparent 17px,#d69999 17px 18px,transparent 18px),
+    repeating-linear-gradient(#fff9e8 0 25px,#b7cad9 26px,#fff9e8 27px);
+  border-radius:3px 9px 9px 3px;padding:8px 10px 6px 21px;
+}
+html #optionsOverlay .desktop-settings .option-section{
+  background:none;border:0;box-shadow:none;filter:none;transform:none;margin:0 0 8px;padding:8px;
+}
+html #optionsOverlay .desktop-settings .option-section::before,
+html #optionsOverlay .desktop-settings .option-section::after,
+html #optionsOverlay .desktop-settings .settings-margin-note{display:none}
+.composition-page-nav{display:flex;justify-content:space-between;background:#f5e8c5;padding:3px 6px;flex:none}
+.composition-page-nav button{font:17px 'Stevie Pencil',cursive;min-height:36px;padding:4px 8px}
+#desktopRenderSize:empty{display:none}
+#betaScrapsOverlay{grid-template-columns:minmax(0,1fr) minmax(67px,clamp(68px,13vw,155px))}
+#betaBookTabs{grid-column:2;grid-row:1;z-index:4;background:#27282d}
+#betaTreeViewport{grid-column:1;grid-row:1}
+#betaNodeNote{grid-column:1/2;grid-row:1/2}
+#betaBookCover{position:absolute;inset:68px 0 28px;height:auto;width:calc(100% - 24px)}
+.composition-closed :is(#betaTreeBoard,#betaFit,.beta-map-hint){visibility:hidden}
+.composition-closed #betaTreeTitle{clip-path:inset(50%)}
+@media(max-width:650px){
+  html :is(#optionsOverlay .desktop-settings,#betaScrapsOverlay) .composition-tabs button[data-short]{font-size:0!important}
+  .composition-tabs button[data-short]::after{content:attr(data-short);font:16px 'Stevie Pencil',cursive}
+}
+@media(max-height:380px){
+  #betaBookTabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:center}
+  #betaScrapsOverlay{grid-template-columns:minmax(0,1fr) 140px}
+  .composition-tabs button[data-short]::after{font-size:14px}
+  #betaBookCover{inset:50px 0 18px}
+}
+
+html #optionsOverlay .composition-layout.composition-closed{width:min(100%,560px);align-self:center;grid-template-columns:minmax(0,1fr) minmax(70px,23%);gap:4px}
+.composition-closed .composition-cover{width:100%}
+#betaScrapsOverlay.composition-closed{
+  justify-content:center;
+  grid-template-columns:minmax(0,400px) clamp(71px,19vw,140px);
+  background:#24262a;
+}
+#betaScrapsOverlay.composition-closed #betaBookTabs{background:transparent}
+#betaScrapsOverlay.composition-closed #betaTreeViewport{background:transparent}
+#betaBookCover::before{position:absolute;right:11px;bottom:9px;content:'☆';color:#d3c198;font:23px 'Stevie Pencil',cursive;transform:rotate(-9deg)}
+
+@media(max-height:380px){
+  html #optionsOverlay .desktop-settings .composition-tabs{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:center;
+  }
+  html #optionsOverlay .desktop-settings .composition-layout{
+    grid-template-columns:minmax(0,1fr) minmax(135px,25%);
+  }
+}

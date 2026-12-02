@@ -18,7 +18,7 @@ const root=path.resolve(process.argv[2]||path.join(__dirname,'..')),native=proce
   assert.equal(await page.evaluate(()=>testGame.api.notebookSnapshot().scraps),1081);assert.equal(await page.locator('#notebookOverlay').count(),0);await page.evaluate(()=>testGame.api.selectBetaNode('start'));await page.click('#betaBuyNode');await page.evaluate(()=>testGame.api.selectBetaNode('tool'));
   for(let rank=0;rank<=10;rank++){
    await page.waitForFunction(()=>[...document.querySelectorAll('#betaNodeNote .instrument-art')].every(e=>e.complete&&e.naturalWidth>0));
-   const art=page.locator('#betaNodeArt .case-tool.earned .tool-rank-art').last();assert.equal(await art.getAttribute('data-tool-rank'),String(rank));assert.equal(await page.evaluate(()=>testGame.api.notebookSnapshot().levels.tool),rank);
+   const art=page.locator('#caseToolArt .tool-rank-art').last();assert.equal(await art.getAttribute('data-tool-rank'),String(rank));assert.equal(await page.evaluate(()=>testGame.api.notebookSnapshot().levels.tool),rank);
    assert.equal(await art.locator('.tool-socket').count(),rank===10?4:rank>=6?3:2);for(const box of await art.locator('.tool-socket').evaluateAll(nodes=>nodes.map(e=>{const b=e.getBoundingClientRect();return {w:b.width,h:b.height};})))assert(Math.abs(box.w-box.h)<1,'socket remains round in small previews');assert.equal(await page.locator('#betaNodeNote').evaluate(e=>e.scrollWidth<=e.clientWidth+1),true);
    if([0,3,6,10].includes(rank)){await page.locator('#betaBuyNode').scrollIntoViewIfNeeded();await page.screenshot({path:'/tmp/tool-rank-'+viewport.width+'-'+rank+'.png'});}
    if(rank<10)await page.click('#betaBuyNode');else assert(await page.locator('#betaBuyNode').isDisabled());

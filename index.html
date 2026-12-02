@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Save Stevie - Alpha</title>
-<link rel="preload" as="image" href="assets/branding/shootyq-labs-logo.png" fetchpriority="high">
+<link id="studioLogoPreload" rel="preload" as="image" media="(prefers-reduced-motion: no-preference)" href="assets/branding/shootyq-labs-logo.png" fetchpriority="high">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<section id="studioIntro" hidden role="dialog" aria-modal="true" aria-label="ShootyQ Labs studio intro">
+<noscript><style>#studioIntro{display:none}</style></noscript>
+<section id="studioIntro" role="dialog" aria-modal="true" aria-label="ShootyQ Labs studio intro">
   <img id="studioIntroLogo" alt="ShootyQ Labs">
-  <button id="skipStudioIntro" type="button">Click, tap or press a key to skip</button>
+  <button id="skipStudioIntro" type="button">Skip intro</button>
 </section>
 <div id="devRunBanner" class="dev-run-banner" hidden role="status">DEV RUN · Manual rewards · No scraps or records</div>
 <div id="app">
@@ -85,7 +86,7 @@
         <button class="paper-slip" id="startBtn">Play <span aria-hidden="true">→</span></button>
         <button class="paper-slip" id="splashHubBtn">Notebook</button>
         <button class="paper-slip" id="splashOptionsBtn">Settings</button><button class="paper-slip desktop-quit-entry" id="splashQuitBtn" hidden>Quit to desktop</button>
-        <div class="splash-footer"><span id="appVersion" class="alpha-version">Alpha 0.1.168</span><small class="copyright-notice">© 2026 ShootyQ. All rights reserved.</small></div>
+        <div class="splash-footer"><span id="appVersion" class="alpha-version">Alpha 0.1.169</span><small class="copyright-notice">© 2026 ShootyQ. All rights reserved.</small></div>
       </div>
     </div>
 
@@ -339,12 +340,13 @@
     <section class="option-section" id="desktopDisplaySection" hidden><h3>Desktop display</h3>
       <div class="desktop-display-fields">
         <label>Window mode<select id="desktopWindowMode"><option value="windowed">Windowed</option><option value="fullscreen">Fullscreen</option></select></label>
-        <label>Window resolution<select id="desktopResolution"><option value="800x600">800 × 600</option><option value="1024x768">1024 × 768</option><option value="1280x720">1280 × 720</option><option value="1280x900">1280 × 900</option><option value="1600x900">1600 × 900</option><option value="1920x1080">1920 × 1080</option><option value="2560x1440">2560 × 1440</option></select></label>
+        <label id="desktopWindowSizeField">Window resolution<select id="desktopResolution"><option value="800x600">800 × 600</option><option value="1024x768">1024 × 768</option><option value="1280x720">1280 × 720</option><option value="1280x900">1280 × 900</option><option value="1600x900">1600 × 900</option><option value="1920x1080">1920 × 1080</option><option value="2560x1440">2560 × 1440</option></select></label>
         <label>UI scale<select id="desktopUiScale"><option value="0.85">85% · compact</option><option value="1">100%</option><option value="1.15">115%</option><option value="1.3">130% · larger text</option></select></label>
-        <label>Render quality<select id="desktopRenderScale"><option value="1">Full detail · 100%</option><option value="0.75">Balanced · 75%</option><option value="0.5">Performance · 50%</option></select></label>
+        <label id="desktopQualityField">Render quality<select id="desktopRenderScale"><option value="1">Full detail · 100%</option><option value="0.75">Balanced · 75%</option><option value="0.5">Performance · 50%</option></select></label>
+        <label id="desktopFullscreenField" hidden>Render resolution<select id="desktopFullscreenResolution"></select></label>
         <label>Frame rate<select id="desktopFrameLimit"><option value="30">30 FPS</option><option value="60">60 FPS</option><option value="120">120 FPS</option><option value="0">Display refresh rate</option></select></label>
-      </div><p class="option-help">F11 toggles fullscreen. Window sizes fit your screen; fullscreen uses your monitor’s resolution. Lower render quality or frame rate can help on a slower PC. Gameplay speed stays the same.</p>
-      <div class="cardactions"><button id="desktopApplyDisplay">Apply display settings</button><button id="desktopResetDisplay" class="secondary">Reset display defaults</button></div><p id="desktopDisplayStatus" class="option-help" role="status"></p>
+      </div><p class="option-help">F11 toggles fullscreen. Render resolution changes game detail. UI scale changes menu and text size.</p>
+      <div class="cardactions"><button id="desktopApplyDisplay">Apply display settings</button><button id="desktopResetDisplay" class="secondary">Reset display defaults</button></div><p id="desktopDisplayStatus" class="option-help" role="status"></p><p id="desktopRenderSize" class="option-help"></p>
     </section>
     <section class="option-section"><span class="settings-margin-note" aria-hidden="true"><span class="scribble-word"><span class="scribble-letter">s</span><span class="scribble-letter">h</span><span class="scribble-letter">h</span><span class="scribble-letter">h</span><span class="scribble-letter">.</span><span class="scribble-letter">.</span><span class="scribble-letter">.</span></span> <span class="scribble-word"><span class="scribble-letter">w</span><span class="scribble-letter">e</span><span class="scribble-letter">’</span><span class="scribble-letter">r</span><span class="scribble-letter">e</span></span> <span class="scribble-word"><span class="scribble-letter">i</span><span class="scribble-letter">n</span></span> <span class="scribble-word"><span class="scribble-letter">c</span><span class="scribble-letter">l</span><span class="scribble-letter">a</span><span class="scribble-letter">s</span><span class="scribble-letter">s</span><span class="scribble-letter">.</span></span></span><h3>Sound &amp; music</h3>
       <button class="secondary" id="splashMusicBtn">Mute music</button>
@@ -397,8 +399,9 @@
 </div>
 
 <div class="overlay" id="betaScrapsOverlay" style="display:none" role="dialog" aria-modal="true" aria-labelledby="betaTreeTitle">
+ <nav id="betaBookTabs" class="composition-tabs" aria-label="Scrap Tree pages"></nav>
  <div id="betaTreeViewport" class="beta-tree-viewport" tabindex="0" aria-label="Interactive scrap tree. Drag to explore, pinch or scroll to zoom. Arrow keys move; plus and minus zoom. Tap a scrap to unfold it.">
-  <div id="betaTreeBoard" class="beta-tree-board"><img class="beta-tree-background" src="assets/art/ui/recess-sheet.svg" alt="Crumpled paper for Stevie’s skill paths" draggable="false"><div class="beta-tree-margins" aria-hidden="true">
+  <div id="betaTreeBoard" class="beta-tree-board" role="tabpanel"><div class="beta-tree-margins" aria-hidden="true">
    <figure class="beta-margin-monster" style="left:430px;top:560px;--tilt:-9deg"><img src="assets/art/grunt.png" alt="" draggable="false"><figcaption><span class="scribble-word"><span class="scribble-letter">f</span><span class="scribble-letter">i</span><span class="scribble-letter">r</span><span class="scribble-letter">s</span><span class="scribble-letter">t</span></span> <span class="scribble-word"><span class="scribble-letter">d</span><span class="scribble-letter">o</span><span class="scribble-letter">o</span><span class="scribble-letter">d</span><span class="scribble-letter">l</span><span class="scribble-letter">e</span><span class="scribble-letter">.</span></span><br><span class="scribble-word"><span class="scribble-letter">s</span><span class="scribble-letter">t</span><span class="scribble-letter">i</span><span class="scribble-letter">l</span><span class="scribble-letter">l</span></span> <span class="scribble-word"><span class="scribble-letter">r</span><span class="scribble-letter">u</span><span class="scribble-letter">d</span><span class="scribble-letter">e</span><span class="scribble-letter">.</span></span></figcaption></figure>
    <figure class="beta-margin-monster" style="left:850px;top:1070px;--tilt:7deg"><img src="assets/art/sniper.png" alt="" draggable="false"><figcaption><span class="scribble-word"><span class="scribble-letter">b</span><span class="scribble-letter">o</span><span class="scribble-letter">r</span><span class="scribble-letter">r</span><span class="scribble-letter">o</span><span class="scribble-letter">w</span><span class="scribble-letter">e</span><span class="scribble-letter">d</span></span> <span class="scribble-word"><span class="scribble-letter">M</span><span class="scribble-letter">Y</span></span> <span class="scribble-word"><span class="scribble-letter">p</span><span class="scribble-letter">e</span><span class="scribble-letter">n</span><span class="scribble-letter">c</span><span class="scribble-letter">i</span><span class="scribble-letter">l</span><span class="scribble-letter">!</span><span class="scribble-letter">!</span></span></figcaption></figure>
    <figure class="beta-margin-monster" style="left:1780px;top:430px;--tilt:-6deg"><img src="assets/art/sprinter.png" alt="" draggable="false"><figcaption><span class="scribble-word"><span class="scribble-letter">N</span><span class="scribble-letter">O</span></span> <span class="scribble-word"><span class="scribble-letter">r</span><span class="scribble-letter">u</span><span class="scribble-letter">n</span><span class="scribble-letter">n</span><span class="scribble-letter">i</span><span class="scribble-letter">n</span><span class="scribble-letter">g</span></span> <span class="scribble-word"><span class="scribble-letter">i</span><span class="scribble-letter">n</span></span> <span class="scribble-word"><span class="scribble-letter">c</span><span class="scribble-letter">l</span><span class="scribble-letter">a</span><span class="scribble-letter">s</span><span class="scribble-letter">s</span></span></figcaption></figure>
@@ -425,6 +428,7 @@
    <p class="beta-margin-note beta-new-note" style="left:1710px;top:1780px;--tilt:-12deg">a very normal school project</p>
    <p class="beta-margin-note beta-new-note" style="left:230px;top:620px;--tilt:-8deg">needs more bounce?</p>
   </div><svg id="betaTreePaths" viewBox="0 0 2400 2600" aria-hidden="true"></svg><img class="beta-tree-stevie" src="assets/art/stevie.png" alt="Stevie" draggable="false"><div id="betaHeldTool" aria-hidden="true"></div><div id="betaTreeNodes"></div></div>
+  <div id="betaBookCover" class="composition-cover composition-worn" aria-hidden="true"><span>Scrap Tree</span></div>
   <h2 id="betaTreeTitle" class="beta-map-title">Scrap Tree</h2>
   <button id="closeBetaScrapsBtn" class="beta-map-note beta-map-back">← Back</button>
   <p class="beta-map-wallet"><span id="betaTreeBank">0</span> scraps saved</p>
@@ -432,7 +436,20 @@
   <button id="betaFit" class="beta-map-note beta-map-fit">see whole page ↗</button>
  </div>
   <section id="betaNodeNote" class="beta-node-note" aria-labelledby="betaNodeTitle" hidden>
-   <span id="betaNodeTier" class="beta-note-kicker"></span><h3 id="betaNodeTitle"></h3><div id="betaNodeArt"></div><p id="betaNodeDescription"></p><p id="betaNodeEffect"></p><p id="betaNodeRequirement"></p><button id="betaBuyNode" class="beta-paper-action"></button><button id="betaEquipInk" class="beta-paper-action" hidden></button><p id="betaTreeStatus" role="status" aria-live="polite"></p><button id="betaFoldNote" class="beta-fold-note">fold this back ↶</button>
+   <span id="betaNodeTier" class="beta-note-kicker"></span><h3 id="betaNodeTitle"></h3><div id="betaNodeArt"></div>
+   <div id="pencilCaseBrowser" hidden>
+    <div class="case-navigation">
+     <button type="button" id="casePrev" aria-label="Previous tool">←</button>
+     <select id="caseRank" aria-label="Browse drawing tools"></select>
+     <button type="button" id="caseNext" aria-label="Next tool">→</button>
+    </div>
+    <div class="case-collection">
+     <div id="caseToolArt"></div>
+     <div class="case-tool-details" aria-live="polite">
+      <p id="caseToolStatus"></p><p id="caseToolEffect"></p>
+     </div>
+    </div>
+   </div><p id="betaNodeDescription"></p><p id="betaNodeEffect"></p><p id="betaNodeRequirement"></p><button id="betaBuyNode" class="beta-paper-action"></button><button id="betaEquipInk" class="beta-paper-action" hidden></button><p id="betaTreeStatus" role="status" aria-live="polite"></p><button id="betaFoldNote" class="beta-fold-note">fold this back ↶</button>
   </section>
 </div>
 <div class="overlay build-overlay" id="compendiumOverlay" style="display:none" role="dialog" aria-modal="true" aria-labelledby="compendiumTitle">
@@ -463,6 +480,7 @@
     <p>Recent updates, newest first. Your run pauses while this screen is open.</p>
     <!-- CHANGELOG: prepend a new article for each future player-facing update. Keep older entries. -->
     <div id="changelogEntries" class="build-upgrades">
+      <article class="build-entry"><h3>Alpha 0.1.169 · A torn page and a clean start</h3><p>The main menu sits on a torn notebook page with a pencil underline for keyboard focus. The ShootyQ Labs intro appears first, with a simple Skip intro control. The Pencil Case lets you browse every tool and preview its wall health and effect slots on one screen. The Scrap Tree is drawn across the ruled pages of Stevie’s composition notebook. Both notebooks open from their covers with sticky-note tabs, and fullscreen now has a render resolution picker.</p></article>
       <article class="build-entry"><h3>Alpha 0.1.168 · Tactile PC polish, paper audio &amp; sharper menus</h3><p>Menus and buttons now use custom hand-drawn desktop cursors, subtle paper-and-pencil UI foley (obeying sound effects volume), and snappy paper-settle transitions. Settings replaces browser sliders, dropdowns, checkboxes and keybind strips with hand-drawn paper controls and keycaps, and expandable sections use pencil +/- badges instead of browser disclosure triangles. On PC, Upgrade choices show your live pencil socket status, card blurbs and an R reroll shortcut; What’s new scrolls smoothly on one page; and Run Results rest on Stevie’s rescued sheet with his signature and Enter/Space continue support.</p></article>
       <article class="build-entry"><h3>Alpha 0.1.167 · Notebook cover, sticky tabs &amp; unified pages</h3><p>The main menu now opens as Stevie’s ruled composition notebook on the classroom desk, with a pinned progress note showing your best wave and saved scraps for returning players. PC Settings uses color-coded notebook divider tabs and paper-styled controls, and Stats, What’s new, Back up &amp; restore, Report a problem and Quit dialogs all share the same rescued-paper notebook look.</p></article>
       <article class="build-entry"><h3>Alpha 0.1.166 · Studio hello, compact intros &amp; cleaner desk feel</h3><p>A brief ShootyQ Labs logo intro now welcomes you before the menu (click, tap or press a key to skip; reduced-motion bypasses it). Monster introductions use a compact notebook panel on PC, and leaving the window only shows Saved your place during active gameplay. Game text no longer highlights when dragged, and artwork stays on the page instead of creating browser drag previews while text fields and backups stay selectable.</p></article>
