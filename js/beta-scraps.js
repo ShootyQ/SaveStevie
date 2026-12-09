@@ -48,7 +48,8 @@ DoodleDefender.systems.betaScraps=function(game){
  let selected='start',noteOpen=false,view={scale:1,x:0,y:0},pointers=new Map(),gesture=null,suppressClick=false,touchGesture=false,lastViewport=null,tapTarget=null,gestureConsumed=false,ignoreNativeClickUntil=0;
  const bookTabs=$('betaBookTabs');
  const pages=[{id:'betaOverviewPage',label:'Overview',branch:'overview'},...branches.map(branch=>({id:'betaPage-'+branch.id,label:branch.title,short:branch.name.replace(/ [^ ]+$/,''),branch:branch.id}))];
- let bookPage='overview';
+ let bookPage='overview',bookTurn=null;
+ let turnLeaf=null,mapWindow=null;
  const interactiveBook=!!bookTabs.ownerDocument;
  function visibleNode(node){return bookPage==='overview'?node.id==='start':node.branch===bookPage;}
  function updateBookPage(){
@@ -66,16 +67,29 @@ DoodleDefender.systems.betaScraps=function(game){
    page.button.tabIndex=active||closed&&index===0?0:-1;
   }
  }
- function openBookPage(branch){
-  foldBetaNote();bookPage=branch;
+ function cancelBookTurn(){if(bookTurn){bookTurn.cancel();bookTurn=null;}$('betaTreeViewport').classList?.remove('scrap-book-turning');}
+ function animateBookTurn(from,to){
+  cancelBookTurn();
+  if(!turnLeaf||from===to||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches||typeof turnLeaf.animate!=='function')return;
+  const opening=from===null||to===null,backward=to===null||pages.findIndex(p=>p.branch===to)<pages.findIndex(p=>p.branch===from);
+  turnLeaf.classList.toggle('scrap-cover-leaf',opening);$('betaTreeViewport').classList.add('scrap-book-turning');
+  bookTurn=turnLeaf.animate([{transform:'rotateY('+(backward?-170:0)+'deg)',opacity:0},{transform:'rotateY('+(backward?-135:-35)+'deg)',opacity:1,offset:.2},{transform:'rotateY('+(backward?-35:-135)+'deg)',opacity:1,offset:.8},{transform:'rotateY('+(backward?0:-170)+'deg)',opacity:0}],{duration:opening?450:320,easing:'cubic-bezier(.3,.05,.25,1)'});
+  bookTurn.onfinish=()=>cancelBookTurn();
+ }
+ function openBookPage(branch,immediate=false){
+  const previous=bookPage;
+  if(branch===bookPage){if(immediate)cancelBookTurn();return;}
+  cancelBetaGesture();foldBetaNote();bookPage=branch;
   updateBookPage();renderBetaTree();
   if(branch==='overview'&&game.api.scrapLessonPending()&&!game.api.notebookSnapshot().betaPencilClaimed)centerAt(nodes.get('start'));
   else fitBetaTree();
   game.api.syncScrapTutorial();
+  if(immediate)cancelBookTurn();else animateBookTurn(previous,branch);
  }
  function closeBookPage(){
   const tab=pages.find(page=>page.branch===bookPage)?.button;
-  foldBetaNote();bookPage=null;updateBookPage();renderBetaTree();
+  const previous=bookPage;cancelBetaGesture();foldBetaNote();bookPage=null;updateBookPage();renderBetaTree();
+  animateBookTurn(previous,null);
   if(tab){pages[0].button.tabIndex=-1;tab.tabIndex=0;tab.focus({preventScroll:true});}
   game.api.syncScrapTutorial();
  }
@@ -90,7 +104,18 @@ DoodleDefender.systems.betaScraps=function(game){
    if(index!==0&&game.api.scrapLessonPending()&&!game.api.notebookSnapshot().betaPencilClaimed)return false;
    openBookPage(pages[index].branch);
   });
-  for(const page of pages)page.button.setAttribute('aria-controls','betaTreeBoard');
+  const icons=['overview','paper','ink','fort','survival','elements','shapes'],shortLabels=['Overview','Paper','Ink Lab','Fort','Survival','Weird ink','Shapes'];
+  const build=document.documentElement?.dataset?.build,assetVersion=build?'?v='+build:'';
+  for(const [index,page] of pages.entries()){
+   page.button.setAttribute('aria-controls','betaTreeBoard');page.button.setAttribute('aria-label',page.label);page.button.removeAttribute('data-short');
+   const icon=document.createElement('img');icon.src='assets/art/ui/scrap-doodle-'+icons[index]+'.svg'+assetVersion;icon.alt='';icon.draggable=false;
+   const label=document.createElement('span');label.className='scrap-tab-label';label.textContent=page.label;
+   const short=document.createElement('span');short.className='scrap-tab-short';short.textContent=shortLabels[index];short.setAttribute('aria-hidden','true');page.button.replaceChildren(icon,label,short);
+  }
+  mapWindow=document.createElement('div');mapWindow.className='scrap-map-window';mapWindow.appendChild($('betaTreeBoard'));$('betaTreeViewport').prepend(mapWindow);
+  turnLeaf=document.createElement('div');turnLeaf.className='scrap-turning-leaf';turnLeaf.setAttribute('aria-hidden','true');$('betaTreeViewport').appendChild(turnLeaf);
+  new MutationObserver(()=>{if(!$('betaScrapsOverlay').getClientRects().length)cancelBookTurn();}).observe($('betaScrapsOverlay'),{attributes:true,attributeFilter:['style','hidden']});
+  window.matchMedia?.('(prefers-reduced-motion: reduce)').addEventListener?.('change',cancelBookTurn);
  }
  function betaNodeState(id){
   const n=nodes.get(id);if(!n)return null;
@@ -177,14 +202,14 @@ DoodleDefender.systems.betaScraps=function(game){
  function foldBetaNote(){noteOpen=false;$('betaNodeNote').hidden=true;for(const n of definitions)$('beta-node-'+n.id)?.setAttribute?.('aria-pressed','false');game.api.syncScrapTutorial();}
  function selectBetaNode(id,center=true){
   if(!nodes.has(id))return;
-  if(interactiveBook&&!visibleNode(nodes.get(id)))openBookPage(nodes.get(id).branch||'overview');
+  if(interactiveBook&&!visibleNode(nodes.get(id)))openBookPage(nodes.get(id).branch||'overview',true);
   selected=id;if(id==='tool')previewRank=betaNodeState(id).rank;noteOpen=true;$('betaNodeNote').hidden=false;
   for(const n of definitions)$('beta-node-'+n.id)?.setAttribute?.('aria-pressed',String(n.id===selected));
   renderDetails();$('betaTreeStatus').textContent='';if(center)centerAt(nodes.get(id));positionNote();game.api.syncScrapTutorial();
  }
  function scrapTreeLessonStage(){if(interactiveBook&&bookPage===null)return 'treeCover';return game.api.notebookSnapshot().betaPencilClaimed?'treeDone':noteOpen&&selected==='start'?'treeBuy':'treeOpen';}
  function openBetaTreeView(){
-  if(interactiveBook){foldBetaNote();bookPage=null;updateBookPage();renderBetaTree();return;}
+  if(interactiveBook){cancelBookTurn();foldBetaNote();bookPage=null;updateBookPage();renderBetaTree();return;}
   foldBetaNote();const b=bounds();
   if(game.api.scrapLessonPending()&&!game.api.notebookSnapshot().betaPencilClaimed){centerAt(nodes.get('start'));return;}
   if(b.w>=700){fitBetaTree();return;}
@@ -231,10 +256,11 @@ DoodleDefender.systems.betaScraps=function(game){
  }
  function betaTreeSnapshot(){return definitions.map(n=>({id:n.id,parent:n.parent||null,branch:n.branch||null,later:!!n.later,x:n.x,y:n.y,w:n.w,h:88}));}
  const bounds=()=>{const r=$('betaTreeViewport').getBoundingClientRect();return {w:r.width,h:r.height,left:r.left,top:r.top};};
+ const paperInsets=()=>{const short=window.matchMedia?.('(max-height: 500px)').matches;return interactiveBook?{x:16,top:short?64:72,bottom:short?56:72}:{x:0,top:0,bottom:0};};
  function applyView(){
-  const b=bounds(),pageW=width*view.scale,pageH=height*view.scale;
-  view.x=pageW<=b.w?(b.w-pageW)/2:Math.max(b.w-pageW,Math.min(0,view.x));
-  view.y=pageH<=b.h?(b.h-pageH)/2:Math.max(b.h-pageH,Math.min(0,view.y));
+  const b=bounds(),pad=paperInsets(),pageW=width*view.scale,pageH=height*view.scale;
+  view.x=pageW<=b.w?(b.w-pageW)/2:Math.max(b.w-pageW-pad.x,Math.min(pad.x,view.x));
+  view.y=pageH<=b.h?(b.h+pad.top-pad.bottom-pageH)/2:Math.max(b.h-pageH-pad.bottom,Math.min(pad.top,view.y));
   lastViewport={w:b.w,h:b.h};
   // Native focus scrolling must not become a second camera on older browsers.
   $('betaTreeViewport').scrollLeft=0;$('betaTreeViewport').scrollTop=0;
@@ -248,9 +274,12 @@ DoodleDefender.systems.betaScraps=function(game){
   const left=items.length?Math.min(...items.map(n=>n.x))-70:0;
   const right=items.length?Math.max(...items.map(n=>n.x+n.w))+90:width;
   const top=items.length?Math.min(...items.map(n=>n.y))-76:0;
-  const bottom=items.length?Math.max(...items.map(n=>n.y))+155:height;
-  view.scale=Math.min(1,Math.max(.12,Math.min((b.w-24)/(right-left),(b.h-100)/(bottom-top))));
-  view.x=(b.w-(right+left)*view.scale)/2;view.y=(b.h-(top+bottom)*view.scale)/2;applyView();
+  const bottom=items.length?Math.max(...items.map(n=>n.y+Math.max(155,($('beta-node-'+n.id)?.offsetHeight||0)+30))):height;
+  // Fit the upgrade scraps inside the actual paper, clear of the cover edges.
+  const pad=paperInsets();
+  const area=interactiveBook?{x:pad.x,y:pad.top,w:b.w-2*pad.x,h:b.h-pad.top-pad.bottom}:{x:12,y:50,w:b.w-24,h:b.h-100};
+  view.scale=Math.min(1,Math.max(.12,Math.min(area.w/(right-left),area.h/(bottom-top))));
+  view.x=area.x+(area.w-(right+left)*view.scale)/2;view.y=area.y+(area.h-(top+bottom)*view.scale)/2;applyView();
  }
  function zoomBetaTree(factor,point=null){const b=bounds(),anchor=point||{x:b.w/2,y:b.h/2},old=view.scale;view.scale=Math.min(2.5,Math.max(.12,old*factor));view.x=anchor.x-(anchor.x-view.x)*view.scale/old;view.y=anchor.y-(anchor.y-view.y)*view.scale/old;applyView();}
  function centerAt(n){const b=bounds();view.scale=Math.min(1,Math.max(.6,(b.w-32)/(n.w+30)));view.x=b.w/2-(n.x+n.w/2)*view.scale;view.y=(noteOpen?b.h*.3:b.h/2)-(n.y+24)*view.scale;applyView();}
@@ -280,17 +309,17 @@ DoodleDefender.systems.betaScraps=function(game){
    if(target)target.click?.();else foldBetaNote();
   }
  });
- viewport.addEventListener('click',e=>{if(suppressClick||e.isTrusted&&e.detail>0&&performance.now()<ignoreNativeClickUntil){e.preventDefault();e.stopPropagation();suppressClick=false;}},true);
+ viewport.addEventListener('click',e=>{if(e.target?.closest?.('.beta-map-note'))return;if(suppressClick||e.isTrusted&&e.detail>0&&performance.now()<ignoreNativeClickUntil){e.preventDefault();e.stopPropagation();suppressClick=false;}},true);
  viewport.addEventListener('wheel',e=>{if(e.target?.closest?.('.beta-node-note')||interactiveBook&&bookPage===null)return;e.preventDefault();foldBetaNote();zoomBetaTree(Math.exp(-Math.max(-120,Math.min(120,e.deltaY))*.004),relative(e));},{passive:false});
  viewport.addEventListener('keydown',e=>{if(e.target!==viewport)return;const moves={ArrowLeft:[70,0],ArrowRight:[-70,0],ArrowUp:[0,70],ArrowDown:[0,-70]};if(moves[e.key]){e.preventDefault();view.x+=moves[e.key][0];view.y+=moves[e.key][1];applyView();}else if(['+','=','-','Home'].includes(e.key)){e.preventDefault();if(e.key==='Home')fitBetaTree();else zoomBetaTree(e.key==='-'?.8:1.25);}});
  viewport.addEventListener('focusin',e=>{if(pointers.size||!e.target.matches?.(':focus-visible'))return;const branch=branches.find(b=>'beta-branch-'+b.id===e.target.id);if(branch){centerAt(branch);return;}const n=definitions.find(n=>'beta-node-'+n.id===e.target.id);if(!n)return;const b=bounds(),x=view.x+n.x*view.scale,y=view.y+n.y*view.scale;if(x<0||y<0||x+n.w*view.scale>b.w||y+88*view.scale>b.h)centerAt(n);});
  $('betaFit').onclick=fitBetaTree;$('betaFoldNote').onclick=()=>{foldBetaNote();$('beta-node-'+selected)?.focus?.({preventScroll:true});};
- viewport.addEventListener('click',e=>{if(e.target===viewport||e.target===$('betaTreeBoard'))foldBetaNote();});
+ viewport.addEventListener('click',e=>{if(e.target===viewport||e.target===mapWindow||e.target===$('betaTreeBoard'))foldBetaNote();});
  $('hubNotebookBtn').onclick=$('optionsScrapsBtn').onclick=()=>game.api.openInfo('betaScraps');$('closeBetaScrapsBtn').onclick=()=>{if(!interactiveBook||!backFromBook())game.api.closeInfo();};
  window.addEventListener('resize',()=>{
   if($('betaScrapsOverlay').style.display!=='grid'||!lastViewport)return;
   const b=bounds(),cx=(lastViewport.w/2-view.x)/view.scale,cy=(lastViewport.h/2-view.y)/view.scale;
-  cancelBetaGesture();view.x=b.w/2-cx*view.scale;view.y=b.h/2-cy*view.scale;applyView();
+  cancelBookTurn();cancelBetaGesture();view.x=b.w/2-cx*view.scale;view.y=b.h/2-cy*view.scale;applyView();
  });
  window.addEventListener('blur',cancelBetaGesture);
  for(const element of document.querySelectorAll?.('.beta-new-note,.beta-new-doodle figcaption')||[])handwrite(element);

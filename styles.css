@@ -2911,3 +2911,138 @@ html:root #optionsOverlay .desktop-settings .test-presets button{
  #optionsOverlay .desktop-settings .desktop-test-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
  html:root #optionsOverlay .desktop-settings .desktop-test-tabs button{font-size:17px!important;padding:6px!important;min-width:0}
 }
+
+/* Scrap Tree: the same illustrated composition notebook as Settings. The map
+   remains a single camera over a fixed paper spread; tabs never pan or zoom. */
+html:root #betaScrapsOverlay{
+  grid-template-columns:minmax(0,1fr) clamp(110px,13vw,174px);padding:14px 24px 20px;
+  background:radial-gradient(ellipse at 50% 25%,#2b3b42,#18242a 85%);gap:0;
+}
+html:root #betaScrapsOverlay.composition-closed{
+  grid-template-columns:minmax(0,550px) clamp(110px,13vw,174px);justify-content:center;
+}
+html:root #betaTreeViewport{
+  background:none;border-radius:12px;perspective:1800px;z-index:2;isolation:isolate;overflow:hidden;
+}
+#betaTreeViewport::before{
+  content:'';position:absolute;inset:64px 8px 64px;z-index:-1;border:8px solid transparent;
+  border-image:none;border-radius:10px 19px 15px 10px;
+  background:
+    linear-gradient(90deg,transparent 47%,#6b573726 49%,#3b302960 50%,#fff6dc55 51%,transparent 53%) padding-box,
+    url('assets/art/ui/settings-paper.svg') left top/50% 100% repeat-x padding-box,
+    url('assets/art/ui/composition-classic.png') repeat border-box;
+  box-shadow:inset 0 0 0 1px #dacbad,1px 3px #c1b399,2px 5px #eee2c8,3px 7px #a89b81,4px 9px #f3ead6,5px 12px #16191c,0 20px 36px #0006;
+  pointer-events:none;
+}
+#betaTreeViewport::after{
+  content:'';position:absolute;left:50%;top:88px;bottom:88px;width:1px;z-index:1;
+  background:repeating-linear-gradient(#aa94715c 0 5px,transparent 5px 25px);pointer-events:none;
+}
+html:root #betaTreeBoard{background:none;box-shadow:none;border-radius:0;z-index:0}
+html:root #betaBookTabs{
+  position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;
+  align-self:stretch;gap:9px;padding:12px 6px 12px 0;background:none;
+}
+html:root #betaBookTabs button{
+  position:relative;display:flex;align-items:center;gap:5px;flex:none;
+  width:calc(100% + 25px);margin:0 0 0 -25px;min-height:64px!important;padding:8px 12px 10px 30px!important;
+  border:0;border-radius:0!important;background:url('assets/art/ui/settings-sticky.svg') center/100% 100% no-repeat;
+  box-shadow:none;color:#3c4038;font:23px/1.05 'Stevie Pencil',cursive!important;
+  transform:rotate(var(--note-angle,-1deg));transform-origin:left center;text-align:left;overflow:visible;overflow-wrap:normal;
+  filter:drop-shadow(2px 4px 2px #0004);transition:transform 140ms,filter 140ms;
+}
+html:root #betaBookTabs button:nth-child(2n){--note-angle:1.4deg}
+html:root #betaBookTabs button:nth-child(3n){--note-angle:-2deg}
+html:root #betaBookTabs button::before,html:root #betaBookTabs button::after{display:none}
+#betaBookTabs button img{width:30px;height:32px;object-fit:contain;flex:none;pointer-events:none}
+#betaBookTabs button span{position:relative}
+#betaBookTabs .scrap-tab-short{display:none}
+html:root #betaBookTabs button[aria-selected=true]{transform:translateX(5px) rotate(0);text-decoration:none;font-weight:400!important;filter:drop-shadow(3px 6px 3px #0005)}
+html:root #betaBookTabs button[aria-selected=true] span::after{
+  content:'';display:block;position:absolute;bottom:-4px;left:0;right:0;height:2px;
+  background:#42678e;transform:rotate(-2deg);border-radius:50%;
+}
+html:root #betaBookTabs button:hover{transform:translateX(6px) rotate(0);filter:drop-shadow(3px 6px 3px #0005)}
+html:root #betaBookTabs button:focus-visible{outline:3px dashed #fff4ca;outline-offset:3px}
+html:root #betaBookCover{inset:64px 8px 64px;width:auto;height:auto;max-height:none;z-index:2}
+html:root #betaScrapsOverlay.composition-closed #betaTreeViewport::before,
+html:root #betaScrapsOverlay.composition-closed #betaTreeViewport::after{display:none}
+html:root #betaScrapsOverlay.composition-closed #betaTreeTitle{clip-path:none}
+html:root #betaScrapsOverlay .beta-map-title{
+  top:10px;left:50%;transform:translateX(-50%);border:0;box-shadow:none;background:none;
+  color:#fff3d4;text-shadow:none;font-size:32px;white-space:nowrap;
+}
+html:root #betaScrapsOverlay .beta-map-back{top:6px;left:12px;min-height:44px;padding:7px 13px;font-size:22px}
+html:root #betaScrapsOverlay .beta-map-wallet{
+  top:auto;bottom:12px;right:14px;left:auto;background:#f7e7ad;border:0;clip-path:none;
+  padding:7px 12px;box-shadow:1px 3px #0b12164d;font-size:21px;
+}
+html:root #betaScrapsOverlay .beta-map-hint{bottom:8px;left:12px;border:0;background:none;box-shadow:none;color:#e4dbc8;font-size:17px}
+html:root #betaScrapsOverlay .beta-map-fit{bottom:80px;right:24px;min-height:44px;background:#f7edcf;padding:7px 12px;font-size:19px}
+html:root #betaNodeNote{z-index:5}
+#betaTreeViewport .scrap-turning-leaf{
+  display:none;position:absolute;z-index:4;left:50%;right:16px;top:72px;bottom:72px;
+  transform-origin:left center;pointer-events:none;border-radius:0 10px 10px 0;
+  background:linear-gradient(90deg,#a08c6040,transparent 20%,#fff9e44d 75%,#76604225),url('assets/art/ui/settings-paper.svg') center/100% 100%;
+  box-shadow:8px 8px 25px #352b3440;
+}
+#betaTreeViewport.scrap-book-turning .scrap-turning-leaf{display:block}
+#betaTreeViewport .scrap-turning-leaf.scrap-cover-leaf{
+  background:linear-gradient(90deg,#161719 0 12px,transparent 22px),url('assets/art/ui/composition-worn.png') repeat;
+}
+.scrap-cover-leaf::after{
+  content:'Scrap Tree';position:absolute;top:10%;left:18%;right:12%;padding:12px 6px;
+  background:#f9edd1;border:double 4px #6f6756;border-radius:3px;color:#282d34;
+  font:clamp(22px,3vw,42px) 'Stevie Pencil',cursive;text-align:center;transform:rotate(-2deg);
+}
+@media(max-width:899px){
+ html:root #betaScrapsOverlay{padding:8px 12px 14px;grid-template-columns:minmax(0,1fr) 110px}
+ html:root #betaBookTabs button{font-size:20px!important;gap:3px;min-height:56px!important}
+ #betaBookTabs button img{width:24px;height:27px}
+ #betaBookTabs .scrap-tab-label{display:none}#betaBookTabs .scrap-tab-short{display:inline}
+ html:root #betaScrapsOverlay .beta-map-title{font-size:27px;top:16px}
+ html:root #betaScrapsOverlay .beta-map-wallet{font-size:18px;right:14px;bottom:12px}
+ html:root #betaScrapsOverlay .beta-map-hint{font-size:15px;max-width:180px}
+}
+@media(max-width:480px){
+ html:root #betaScrapsOverlay,html:root #betaScrapsOverlay.composition-closed{
+  padding:4px 6px 14px;grid-template-columns:minmax(0,1fr) 86px;
+ }
+ html:root #betaBookTabs{gap:9px;padding-right:4px}
+ html:root #betaBookTabs button{font-size:17px!important;min-height:58px!important;padding-left:28px!important;padding-right:6px!important;display:block}
+ #betaBookTabs button img{display:block;width:21px;height:20px;margin-bottom:2px}
+ html:root #betaScrapsOverlay .beta-map-title{left:auto;right:12px;top:18px;transform:none;font-size:25px}
+ html:root #betaScrapsOverlay .beta-map-back{left:8px;font-size:20px;padding:7px 9px}
+ html:root #betaScrapsOverlay .beta-map-wallet{font-size:18px;bottom:8px;right:12px}
+ html:root #betaScrapsOverlay .beta-map-hint{display:none}
+ html:root #betaScrapsOverlay .beta-map-fit{bottom:80px;right:18px;font-size:17px}
+ #betaTreeViewport::before{background:linear-gradient(90deg,#6b573728,transparent 15%),url('assets/art/ui/settings-paper.svg') center/100% 100% padding-box,url('assets/art/ui/composition-classic.png') repeat border-box;border-width:6px}
+ #betaTreeViewport::after{left:24px}
+ #betaTreeViewport .scrap-turning-leaf{left:24px}
+ html:root #betaBookCover{padding:40px 12px 10px 30px}
+ html:root #betaBookCover span{font-size:28px;padding:10px 12px}
+}
+@media(max-height:500px){
+ html:root #betaScrapsOverlay{padding:4px 12px 12px}
+ html:root #betaBookTabs{gap:4px;padding:0 4px 0 0}
+ html:root #betaBookTabs button{min-height:44px!important;font-size:17px!important;padding-top:3px!important;padding-bottom:3px!important}
+ #betaBookTabs button img{width:20px;height:22px}
+ #betaTreeViewport::before{top:56px;bottom:48px}
+ html:root #betaBookCover{top:56px;bottom:48px}
+ #betaTreeViewport .scrap-turning-leaf{top:62px;bottom:54px}
+ html:root #betaScrapsOverlay .beta-map-hint{font-size:14px;max-width:170px;bottom:4px}
+ html:root #betaScrapsOverlay .beta-map-wallet{bottom:4px}
+ html:root #betaScrapsOverlay .beta-map-fit{bottom:58px}
+}
+@media(prefers-reduced-motion:reduce){
+ html:root #betaBookTabs button{transition:none}
+ #betaTreeViewport .scrap-turning-leaf{display:none!important}
+}
+
+#betaTreeViewport .scrap-map-window{position:absolute;inset:0;clip-path:inset(72px 16px 72px round 4px 10px 10px 4px)}
+@media(max-height:500px){#betaTreeViewport .scrap-map-window{clip-path:inset(64px 16px 56px round 4px 10px 10px 4px)}}
+
+@media(max-height:500px){
+ #betaScrapsOverlay .beta-hint-full{display:none}
+ html:root #betaScrapsOverlay .beta-map-hint{max-width:none;white-space:nowrap}
+}
