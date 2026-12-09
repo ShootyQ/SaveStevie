@@ -33,3 +33,9 @@ and the six `settings-doodle-*.svg` files are original vector artwork for the
 Settings spread and yellow paper flags. They contain no external resources,
 fonts or scripts. Labels remain live HTML; the turning leaf is decorative and
 never duplicates controls. Scrap Tree retains its existing presentation.
+
+Scrap Tree notebook, Alpha 0.1.171: the seven `scrap-doodle-*.svg` files
+are original graphite-style drawings for each branch. The notebook reuses the
+Settings paper and yellow flag artwork, with labels kept in live HTML. Its
+fixed binding and decorative turning leaf do not intercept map gestures or
+change saved upgrades. SVGs contain no scripts or external resources.
