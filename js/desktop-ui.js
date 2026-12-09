@@ -21,7 +21,13 @@ DoodleDefender.systems.desktopUi=function(game){
   const page=document.createElement('div');page.className='composition-settings-page';
   const pageNav=document.createElement('nav');pageNav.className='composition-page-nav';pageNav.setAttribute('aria-label','Settings page sections');pageNav.hidden=true;
   const previous=document.createElement('button'),next=document.createElement('button');previous.type=next.type='button';previous.textContent='↑ Previous';next.textContent='Next ↓';pageNav.append(previous,next);
-  page.append(body,pageNav,cover);layout.append(page,nav);
+  const facing=document.createElement('aside');facing.className='settings-facing-page';facing.setAttribute('aria-hidden','true');
+  const chapter=document.createElement('span'),title=document.createElement('h3'),drawing=document.createElement('img'),caption=document.createElement('p'),signature=document.createElement('span');
+  chapter.className='settings-chapter';drawing.alt='';drawing.draggable=false;signature.className='settings-signature';signature.textContent='Stevie’s notebook';
+  facing.append(chapter,title,drawing,caption,signature);
+  const working=document.createElement('div');working.className='settings-working-page';working.append(body,pageNav);
+  const leaf=document.createElement('div');leaf.className='settings-turning-leaf';leaf.setAttribute('aria-hidden','true');
+  page.append(facing,working,cover,leaf);layout.append(page,nav);
   function updateSectionNav(){
    const overflow=body.scrollHeight>body.clientHeight+2;
    setHidden(pageNav,!overflow||layout.classList.contains('composition-closed'));
@@ -35,10 +41,47 @@ DoodleDefender.systems.desktopUi=function(game){
   const items=[{id:'desktopSoundPanel',label:'Sound & music',short:'Sound',nodes:[sectionFor('musicVolume')]},{id:'desktopControlsPanel',label:'Controls',nodes:[sectionFor('optionsIntros')]},{id:'desktopDisplayPanel',label:'Display',nodes:[display]},{id:'desktopNotebookPanel',label:'Notebook',nodes:[sectionFor('optionsScrapsBtn')]},{id:'desktopSavePanel',label:'Saves & support',short:'Saves',nodes:[sectionFor('openBackupBtn'),links,storage]},{id:'desktopTestPanel',label:'Test a fight',short:'Test',nodes:[dev]}];
   for(const item of items){const panel=document.createElement('section');panel.id=item.id;panel.className='desktop-settings-panel';panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby',item.id+'Tab');panel.tabIndex=0;item.panel=panel;for(const node of item.nodes)if(node)panel.appendChild(node);body.appendChild(panel);}
   card.appendChild(layout);
-  menu={items,selected:-1,select(index){
-   this.selected=index;layout.classList.toggle('composition-closed',index===-1);setHidden(cover,index!==-1);setHidden(body,index===-1);
-   game.dom.$('closeOptionsBtn').textContent=index===-1?'Close':'Back';for(const [i,item] of items.entries()){setHidden(item.panel,i!==index);item.button.setAttribute('aria-selected',String(i===index));item.button.tabIndex=i===Math.max(0,index)?0:-1;}if(index===5&&game.dom.$('testLabPanel').hidden)game.api.openTestLab();body.scrollTop=0;updateSectionNav();game.api.updateStevieGuides?.();}};
-  makeTabs(nav,items,index=>menu.select(index));items[2].button.hidden=display.hidden;menu.select(-1);settingsMenus.set(card,menu);
+  const illustrations=['sound','controls','display','notebook','saves','test'];
+  const captions=['A little music. A little mayhem. Find your perfect classroom soundtrack.','Make room for your best ideas. Set up the way you draw and erase.','A clear view of the classroom. Make the notebook fit your screen.','Small scraps. Big ideas. Your next project starts here.','Keep the good pages safe. Your progress has a home in this notebook.','The scratch page. A place to try something wonderfully ridiculous.'];
+  let turn=null,pending=null,midpoint=null,turnFrom=-1,turnTo=-1;
+  function paint(index){
+   menu.selected=index;layout.classList.toggle('composition-closed',index===-1);setHidden(cover,index!==-1);setHidden(working,index===-1);setHidden(facing,index===-1);
+   game.dom.$('closeOptionsBtn').textContent=index===-1?'Close':'Back';
+   const first=items.findIndex(item=>!item.button.hidden);
+   for(const [i,item] of items.entries()){setHidden(item.panel,i!==index);item.button.setAttribute('aria-selected',String(i===index));item.button.tabIndex=i===(index<0?first:index)?0:-1;}
+   if(index>=0){chapter.textContent='SETTINGS / '+String(index+1).padStart(2,'0');title.textContent=items[index].label;drawing.src='assets/art/ui/settings-doodle-'+illustrations[index]+'.svg';caption.textContent=captions[index];}
+   if(index===5&&game.dom.$('testLabPanel').hidden){const focusedTab=nav.contains(document.activeElement)?document.activeElement:null;game.api.openTestLab();focusedTab?.focus({preventScroll:true});}
+   body.scrollTop=0;updateSectionNav();game.api.updateStevieGuides?.();
+  }
+  function cancelTurn(){
+   clearTimeout(midpoint);midpoint=null;pending=null;
+   if(turn){turn.onfinish=null;turn.cancel();turn=null;}
+   layout.classList.remove('settings-turning','settings-opening');leaf.classList.remove('settings-cover-leaf');
+  }
+  menu={items,selected:-1,cancelTurn,select(index,immediate=false){
+   if(index>=items.length||index< -1||index>=0&&items[index].button.hidden)return false;
+   if(immediate){cancelTurn();paint(index);return;}
+   if(turn){pending=index;return;}
+   if(index===this.selected)return;
+   if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches||typeof leaf.animate!=='function'){paint(index);return;}
+   turnFrom=this.selected;turnTo=index;const opening=turnFrom===-1||index===-1,duration=opening?450:320;
+   layout.classList.add('settings-turning');layout.classList.toggle('settings-opening',opening);leaf.classList.toggle('settings-cover-leaf',opening);
+   // The live controls are never copied into the turning decoration.
+   if(turnFrom===-1)paint(index);
+   const backwards=index<turnFrom;
+   turn=leaf.animate([{transform:'rotateY('+ (backwards?-170:0)+'deg)',opacity:0},{transform:'rotateY('+ (backwards?-135:-35)+'deg)',opacity:1,offset:.2},{transform:'rotateY('+ (backwards?-35:-135)+'deg)',opacity:1,offset:.8},{transform:'rotateY('+ (backwards?0:-170)+'deg)',opacity:0}],{duration,easing:'cubic-bezier(.3,.05,.25,1)'});
+   if(turnFrom!==-1)midpoint=setTimeout(()=>{midpoint=null;paint(index);},duration/2);
+   turn.onfinish=()=>{if(midpoint){clearTimeout(midpoint);midpoint=null;}paint(index);const nextIndex=pending;cancelTurn();if(nextIndex!==null&&nextIndex!==index)menu.select(nextIndex);};
+  }};
+  makeTabs(nav,items,index=>menu.select(index));items[2].button.hidden=display.hidden;
+  for(const [i,item] of items.entries()){
+   const icon=document.createElement('img');icon.src='assets/art/ui/settings-doodle-'+illustrations[i]+'.svg';icon.alt='';icon.draggable=false;
+   const label=document.createElement('span');label.textContent=item.label;item.button.replaceChildren(icon,label);item.button.removeAttribute('data-short');
+  }
+  menu.select(-1,true);settingsMenus.set(card,menu);
+  // Hiding Settings (including nested dialogs) ends the decorative turn immediately.
+  new MutationObserver(()=>{if(!card.getClientRects().length&&turn){const destination=pending??turnTo;cancelTurn();paint(destination);}}).observe(game.dom.$('optionsOverlay'),{attributes:true,attributeFilter:['style','hidden']});
+  window.matchMedia?.('(prefers-reduced-motion: reduce)').addEventListener?.('change',()=>{if(turn){const destination=pending??turnTo;cancelTurn();paint(destination);}});
   // Keep the touch preferences in the phone layout; desktop gets its actual controls.
   for(const id of ['eraserToggle','eraserLeft','eraserSize'])game.dom.$(id).closest('label').classList.add('desktop-touch-option');
   const controls=items[1].nodes[0],map=document.createElement('dl');map.className='desktop-control-map';
@@ -117,7 +160,7 @@ DoodleDefender.systems.desktopUi=function(game){
  }
  function resetSettingsBook(){
   const card=game.dom.$('optionsOverlay')?.querySelector?.('.options-book');
-  if(card?.getClientRects().length)prepareSettings(card).select(-1);
+  if(card?.getClientRects().length)prepareSettings(card).select(-1,true);
  }
  function rebuild(b){
   for(const n of b.content.querySelectorAll('[data-desktop-page-hidden]'))n.removeAttribute('data-desktop-page-hidden');b.content.style.transform='';b.content.style.width='';

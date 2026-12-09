@@ -27,3 +27,9 @@ transparent OpenAI-generated dried cocoa-milk artwork, shown without a label.
 rubbed pencil marks, rejected monsters and homework, plus a stitched school
 pouch. The extra monster studies reuse the game's own character art. These
 static decorations sit behind the interactive scraps and ignore all input.
+
+Settings notebook, Alpha 0.1.170: `settings-paper.svg`, `settings-sticky.svg`,
+and the six `settings-doodle-*.svg` files are original vector artwork for the
+Settings spread and yellow paper flags. They contain no external resources,
+fonts or scripts. Labels remain live HTML; the turning leaf is decorative and
+never duplicates controls. Scrap Tree retains its existing presentation.
